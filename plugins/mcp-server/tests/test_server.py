@@ -94,6 +94,14 @@ async def test_errors_surface_without_fabrication(fake_api: Any, idea: str, expe
     assert result.structured_content is None
 
 
+async def test_budget_and_profile_limits(fake_api: Any) -> None:
+    bad = await _call("analyze_idea", {"idea": "solar backpack", "budget_usd": 0})
+    assert bad.is_error and "budget_usd must be positive" in _text(bad)
+    assert fake_api.requests == []
+    await _call("founder_brief", {"idea": "solar backpack", "skills": [str(i) for i in range(25)]})
+    assert len(fake_api.requests[-1]["body"]["founder_profile"]["skills"]) == 10
+
+
 async def test_api_down_is_clear_error(dead_api_url: str) -> None:
     result = await _call("analyze_idea", {"idea": "solar backpack"})
     assert result.is_error
