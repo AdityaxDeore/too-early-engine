@@ -1,7 +1,6 @@
 // three.js scene for the depth view. Loaded with a dynamic import only once a
 // result is on screen, so the hero and the answer never wait for it.
 import * as THREE from "three";
-import { oklchToSrgb } from "@/lib/oklch";
 import { NOW_YEAR } from "@/lib/derive";
 import { STATUS_DEPTH, type TimelineLayout } from "@/lib/timeline";
 import type { BlockerStatus } from "@/lib/types";
@@ -39,10 +38,20 @@ function readPalette(el: Element): { palette: Palette; css: Record<keyof Palette
     focus: "--color-focus",
     paper: "--color-paper",
   } as const;
+  // The browser resolves whatever syntax the build emitted (hex, lab, oklch).
+  const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const resolve = (value: string): [number, number, number] => {
+    if (!probe || !value) return [0.8, 0.8, 0.8];
+    probe.clearRect(0, 0, 1, 1);
+    probe.fillStyle = value;
+    probe.fillRect(0, 0, 1, 1);
+    const [r = 204, g = 204, b = 204] = probe.getImageData(0, 0, 1, 1).data;
+    return [r / 255, g / 255, b / 255];
+  };
   const palette = {} as Palette;
   const css = {} as Record<keyof Palette, string>;
   for (const key of Object.keys(names) as (keyof Palette)[]) {
-    const rgb = oklchToSrgb(token(names[key])) ?? [0.8, 0.8, 0.8];
+    const rgb = resolve(token(names[key]));
     palette[key] = new THREE.Color().setRGB(rgb[0], rgb[1], rgb[2], THREE.SRGBColorSpace);
     css[key] = `rgb(${rgb.map((c) => Math.round(c * 255)).join(" ")})`;
   }
@@ -52,13 +61,13 @@ function readPalette(el: Element): { palette: Palette; css: Record<keyof Palette
 function geometryFor(status: BlockerStatus): THREE.BufferGeometry {
   switch (status) {
     case "still_blocked":
-      return new THREE.OctahedronGeometry(0.2);
+      return new THREE.OctahedronGeometry(0.27);
     case "almost":
-      return new THREE.CylinderGeometry(0.21, 0.21, 0.12, 6).rotateX(Math.PI / 2);
+      return new THREE.CylinderGeometry(0.27, 0.27, 0.14, 6).rotateX(Math.PI / 2);
     case "cleared":
-      return new THREE.SphereGeometry(0.19, 28, 18);
+      return new THREE.SphereGeometry(0.25, 28, 18);
     case "unknown":
-      return new THREE.TorusGeometry(0.15, 0.035, 8, 28);
+      return new THREE.TorusGeometry(0.2, 0.045, 8, 28);
   }
 }
 
@@ -123,7 +132,7 @@ export function createScene(canvas: HTMLCanvasElement, layout: TimelineLayout, o
   for (const d of decades) {
     const x = xOf(tOf(d));
     tickPts.push(x, 0, front, x, 0, front + 0.18);
-    const tag = label(String(d), css.muted, font, 0.32);
+    const tag = label(String(d), css.muted, font, 0.4);
     tag.position.set(x, -0.05, front + 0.5);
     world.add(tag);
   }
@@ -135,7 +144,7 @@ export function createScene(canvas: HTMLCanvasElement, layout: TimelineLayout, o
   const nowX = xOf(tOf(NOW_YEAR));
   const nowLine = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(nowX, -RISE - 0.4, front), new THREE.Vector3(nowX, RISE + 0.5, front)]);
   world.add(new THREE.Line(nowLine, new THREE.LineBasicMaterial({ color: palette.awake })));
-  const nowTag = label("now", css.awake, font, 0.32);
+  const nowTag = label("now", css.awake, font, 0.4);
   nowTag.position.set(nowX, RISE + 0.75, front);
   world.add(nowTag);
 
@@ -162,7 +171,7 @@ export function createScene(canvas: HTMLCanvasElement, layout: TimelineLayout, o
     let block: THREE.LineSegments | null = null;
     if (p.status === "still_blocked") {
       block = new THREE.LineSegments(
-        new THREE.EdgesGeometry(new THREE.BoxGeometry(0.52, 0.52, 0.52)),
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(0.68, 0.68, 0.68)),
         new THREE.LineBasicMaterial({ color: palette.frozen, transparent: true, opacity: 0.5 }),
       );
       block.position.copy(mesh.position);
@@ -171,13 +180,13 @@ export function createScene(canvas: HTMLCanvasElement, layout: TimelineLayout, o
     return { mesh, block, y, delay: p.t * 0.9, scale: 1 };
   });
 
-  const halo = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.36, 40), new THREE.MeshBasicMaterial({ color: palette.focus, side: THREE.DoubleSide }));
+  const halo = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.47, 40), new THREE.MeshBasicMaterial({ color: palette.focus, side: THREE.DoubleSide }));
   halo.visible = false;
   world.add(halo);
 
   // Camera rig: light orbit, clamped, with inertia.
-  let yaw = -0.18;
-  let pitch = 0.32;
+  let yaw = -0.12;
+  let pitch = 0.42;
   let vYaw = 0;
   let vPitch = 0;
   let distance = 16;

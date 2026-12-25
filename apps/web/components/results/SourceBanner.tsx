@@ -1,4 +1,5 @@
 import type { ResultSource } from "@/lib/api";
+import { SAMPLE_LABEL } from "@/lib/config";
 import styles from "./SourceBanner.module.css";
 
 interface Props {
@@ -14,7 +15,7 @@ export function SourceBanner({ source, askedIdea, answeredIdea, runId }: Props) 
     const differs = askedIdea.trim().toLowerCase() !== answeredIdea.toLowerCase();
     return (
       <div className={styles.banner} data-source="sample" role="note">
-        <p className={styles.head}>sample data — start the API for live analysis</p>
+        <p className={styles.head}>{SAMPLE_LABEL}</p>
         {differs && (
           <p className={styles.note}>
             {askedIdea ? `You asked about “${askedIdea}”. ` : ""}This bundled sample answers “{answeredIdea}” and is not an analysis of your idea.

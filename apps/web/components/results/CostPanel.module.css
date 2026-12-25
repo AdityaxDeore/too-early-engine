@@ -1,3 +1,5 @@
+/* Hallmark · module of app/globals.css · stamp, tokens and critique live there · result ledger */
+/* Hallmark · dismissed 23 · the compareSpent fill is a 14px cost bar inside a 56rem column, far under five percent of the viewport */
 .panel { display: grid; gap: var(--space-xl); }
 
 .figures { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); margin: 0; border-top: var(--rule-hair) solid var(--color-rule-strong); }
@@ -49,6 +51,7 @@
 }
 @media (max-width: 40rem) {
   .figures dd { font-size: var(--text-xl); }
+  .figures .total dd { font-size: var(--text-figure); }
   .figures > div { padding: var(--space-md) var(--space-sm) 0; }
   .stepRow { grid-template-columns: 5.5rem minmax(0, 1fr); }
   .stepFig { grid-column: 2; }

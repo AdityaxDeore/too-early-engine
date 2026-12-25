@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, analyze, checkHealth, isAbort, type AnalyzeOutcome } from "@/lib/api";
+import { DEFAULT_BUDGET_USD } from "@/lib/config";
 import type { AnalyzeRequest, TraceStep } from "@/lib/types";
 import { Footer } from "./Footer";
 import { Hero } from "./hero/Hero";
@@ -28,18 +29,6 @@ export function App() {
   const abortRef = useRef<AbortController | null>(null);
   const regionRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    setIdea(readIdeaFromUrl());
-    let alive = true;
-    checkHealth().then((h) => {
-      if (alive) setHealth(h ? { kind: "up", demo: h.demo } : { kind: "down" });
-    });
-    return () => {
-      alive = false;
-      abortRef.current?.abort();
-    };
-  }, []);
-
   const submit = useCallback(async (request: AnalyzeRequest) => {
     abortRef.current?.abort();
     const controller = new AbortController();
@@ -62,6 +51,21 @@ export function App() {
       setRun({ phase: "error", request, message });
     }
   }, []);
+
+  // A shared link (?idea=...) opens straight on its answer.
+  useEffect(() => {
+    const fromUrl = readIdeaFromUrl();
+    setIdea(fromUrl);
+    if (fromUrl.trim().length >= 3) submit({ idea: fromUrl.trim(), mode: "verdict", budget_usd: DEFAULT_BUDGET_USD });
+    let alive = true;
+    checkHealth().then((h) => {
+      if (alive) setHealth(h ? { kind: "up", demo: h.demo } : { kind: "down" });
+    });
+    return () => {
+      alive = false;
+      abortRef.current?.abort();
+    };
+  }, [submit]);
 
   const phase = run.phase;
   useEffect(() => {

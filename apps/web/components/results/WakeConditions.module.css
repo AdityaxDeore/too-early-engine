@@ -5,7 +5,7 @@
 .metric { display: flex; align-items: center; gap: var(--space-xs); font-weight: 600; color: var(--color-ink); }
 .pair { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-xl); margin: 0; font-size: var(--text-sm); }
 .pair dt { color: var(--color-muted); }
-.pair dd { margin: 0; color: var(--color-ink); font-family: var(--font-outlier); }
+.pair dd { margin: 0; color: var(--color-ink); font-variant-numeric: tabular-nums; }
 
 .track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xs); }
 .stage { display: grid; gap: var(--space-xs); }

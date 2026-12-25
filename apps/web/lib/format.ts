@@ -2,7 +2,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 
 /** Dollars with enough precision for fractions of a cent. */
 export function formatUsd(value: number): string {
-  if (!Number.isFinite(value)) return "$0";
+  if (!Number.isFinite(value) || value === 0) return "$0.00";
   const digits = Math.abs(value) >= 1 ? 2 : 4;
   return `$${value.toFixed(digits)}`;
 }

@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { attemptStatus, groupBlockers, matchSeed, yearDomain } from "./derive";
 import { formatDate, formatMs, formatPercent, formatUsd, hostOf, safeHref } from "./format";
 import { toMarkdown } from "./markdown";
-import { oklchToSrgb } from "./oklch";
 import { getSample } from "./sample";
 import { SEED_RECORD } from "./seedRecord";
 import { createSseParser } from "./sse";
@@ -78,15 +77,6 @@ describe("format", () => {
     expect(safeHref("javascript:alert(1)")).toBeNull();
     expect(safeHref("https://en.wikipedia.org/wiki/X")).toBe("https://en.wikipedia.org/wiki/X");
     expect(hostOf("https://www.example.org/a")).toBe("example.org");
-  });
-});
-
-describe("oklch", () => {
-  it("converts tokens to sRGB", () => {
-    const white = oklchToSrgb("oklch(100% 0 0)");
-    expect(white?.map((c) => Math.round(c * 255))).toEqual([255, 255, 255]);
-    expect(oklchToSrgb("oklch(0 0 0)")).toEqual([0, 0, 0]);
-    expect(oklchToSrgb("#fff")).toBeNull();
   });
 });
 

@@ -41,9 +41,23 @@ export function isAbort(error: unknown): boolean {
   return error instanceof DOMException && error.name === "AbortError";
 }
 
-/** fetch rejects with a TypeError when the host cannot be reached at all. */
+/** The host could not be reached at all: the only case that may fall back to sample data. */
+class Unreachable extends Error {}
+
 function isUnreachable(error: unknown): boolean {
-  return error instanceof TypeError;
+  return error instanceof Unreachable;
+}
+
+/** fetch rejects with a TypeError on network failure. Calls it unbound: browsers reject fetch with a foreign `this`. */
+async function send(fetchImpl: typeof fetch, url: string, init: RequestInit): Promise<Response> {
+  const call = fetchImpl;
+  try {
+    return await call(url, init);
+  } catch (error) {
+    if (isAbort(error)) throw error;
+    if (error instanceof TypeError) throw new Unreachable(error.message);
+    throw error;
+  }
 }
 
 export function isAnalysisResult(value: unknown): value is AnalysisResult {
@@ -78,7 +92,7 @@ function outcome(result: AnalysisResult): AnalyzeOutcome {
 }
 
 async function viaStream(req: AnalyzeRequest, opts: Required<Pick<AnalyzeOptions, "fetchImpl" | "baseUrl">> & AnalyzeOptions) {
-  const res = await opts.fetchImpl(`${opts.baseUrl}/v1/analyze/stream`, {
+  const res = await send(opts.fetchImpl, `${opts.baseUrl}/v1/analyze/stream`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
     body: JSON.stringify(req),
@@ -107,7 +121,7 @@ async function viaStream(req: AnalyzeRequest, opts: Required<Pick<AnalyzeOptions
 }
 
 async function viaPost(req: AnalyzeRequest, opts: Required<Pick<AnalyzeOptions, "fetchImpl" | "baseUrl">> & AnalyzeOptions) {
-  const res = await opts.fetchImpl(`${opts.baseUrl}/v1/analyze`, {
+  const res = await send(opts.fetchImpl, `${opts.baseUrl}/v1/analyze`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(req),
@@ -126,7 +140,7 @@ async function viaPost(req: AnalyzeRequest, opts: Required<Pick<AnalyzeOptions, 
  * papered over with sample data.
  */
 export async function analyze(req: AnalyzeRequest, options: AnalyzeOptions = {}): Promise<AnalyzeOutcome> {
-  const opts = { fetchImpl: options.fetchImpl ?? fetch, baseUrl: options.baseUrl ?? API_URL, ...options };
+  const opts = { ...options, fetchImpl: options.fetchImpl ?? fetch, baseUrl: options.baseUrl ?? API_URL };
   try {
     return await viaStream(req, opts);
   } catch (error) {
@@ -160,7 +174,7 @@ export type AlertOutcome =
 
 export async function createAlert(req: AlertRequest, fetchImpl: typeof fetch = fetch, baseUrl = API_URL): Promise<AlertOutcome> {
   try {
-    const res = await fetchImpl(`${baseUrl}/v1/alerts`, {
+    const res = await send(fetchImpl, `${baseUrl}/v1/alerts`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(req),

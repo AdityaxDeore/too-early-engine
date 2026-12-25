@@ -44,7 +44,9 @@ export function Timeline({ attempts, blockers }: { attempts: readonly Attempt[];
   useEffect(() => {
     const ok = canUseWebGL();
     setDepthOk(ok);
-    if (ok && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setView("depth");
+    // Depth earns its place on wider screens; phones start flat and can switch.
+    const roomy = window.matchMedia("(min-width: 40rem)").matches;
+    if (ok && roomy && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setView("depth");
   }, []);
 
   if (!layout.placed.length) {

@@ -122,6 +122,7 @@ export function CostPanel({ cost, trace, source }: Props) {
           </div>
         </div>
 
+        {maxStep > 0 && (
         <div className={styles.block}>
           <h3 className={styles.blockTitle}>Where the tokens went</h3>
           <ul className={styles.steps}>
@@ -138,6 +139,7 @@ export function CostPanel({ cost, trace, source }: Props) {
             ))}
           </ul>
         </div>
+        )}
       </div>
     </section>
   );

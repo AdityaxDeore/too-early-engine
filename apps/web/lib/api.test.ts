@@ -47,6 +47,24 @@ describe("analyze", () => {
     expect(out.source).toBe("demo");
   });
 
+  it("calls fetch unbound, as browsers require", async () => {
+    const strictFetch = function (this: unknown) {
+      if (this !== undefined && this !== globalThis) throw new TypeError("Illegal invocation");
+      return Promise.resolve(sse([{ event: "result", data: LIVE }]));
+    } as unknown as typeof fetch;
+    const out = await analyze(REQ, { fetchImpl: strictFetch, baseUrl: "http://x" });
+    expect(out.source).toBe("live");
+  });
+
+  it("surfaces client-side failures instead of showing sample data", async () => {
+    const step: TraceStep = { step: "historian", status: "ok", detail: "d", tokens: 1, cost_usd: 0, latency_ms: 1 };
+    const fetchImpl: typeof fetch = async () => sse([{ event: "step", data: step }]);
+    const onStep = () => {
+      throw new TypeError("render bug");
+    };
+    await expect(analyze(REQ, { fetchImpl, baseUrl: "http://x", onStep })).rejects.toThrow("render bug");
+  });
+
   it("throws API errors instead of hiding them behind sample data", async () => {
     const fetchImpl: typeof fetch = async () => json({ error: { code: "budget_exceeded", message: "Over budget." } }, 402);
     await expect(analyze(REQ, { fetchImpl, baseUrl: "http://x" })).rejects.toEqual(new ApiError("budget_exceeded", "Over budget.", 402));

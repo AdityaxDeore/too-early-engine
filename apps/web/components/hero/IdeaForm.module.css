@@ -1,3 +1,4 @@
+/* Hallmark · module of app/globals.css · stamp, tokens and critique live there · hero form */
 .form { max-width: 56rem; }
 .row { display: flex; gap: var(--space-xs); }
 .idea { min-height: 56px; font-size: var(--text-lg); }

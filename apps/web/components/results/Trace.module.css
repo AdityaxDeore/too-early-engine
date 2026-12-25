@@ -1,7 +1,7 @@
 .trace { list-style: none; margin: 0; padding: 0; display: grid; }
 .step { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--space-md); align-items: start; padding-block: var(--space-sm); }
 .step + .step::before { content: ""; position: absolute; left: 9px; top: calc(var(--space-sm) * -1 + 4px); height: calc(var(--space-sm) * 2); width: 1px; background: var(--color-rule-strong); }
-.node { width: 14px; height: 14px; margin: 5px 3px 0; border-radius: 50%; border: 1.5px solid var(--color-dormant); background: var(--color-paper); transition: background-color var(--dur-long) var(--ease-out), border-color var(--dur-long) var(--ease-out); }
+.node { width: 14px; height: 14px; margin: var(--space-2xs) var(--space-3xs) 0; border-radius: 50%; border: 1.5px solid var(--color-dormant); background: var(--color-paper); transition: background-color var(--dur-long) var(--ease-out), border-color var(--dur-long) var(--ease-out); }
 .name { font-weight: 600; color: var(--color-ink); }
 .role { font-weight: 400; color: var(--color-muted); }
 .detail { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); max-width: 52ch; }

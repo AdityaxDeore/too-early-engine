@@ -1,3 +1,4 @@
+/* Hallmark · module of app/globals.css · stamp, tokens and critique live there · ice timeline, flat fallback */
 .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-md) var(--space-xl); }
 .views { display: flex; gap: var(--space-xs); }
 
@@ -52,7 +53,8 @@
   .detail { position: static; grid-row: 1; }
 }
 @media (max-width: 40rem) {
-  .stage { height: 340px; }
+  .stage { height: 300px; }
+  .stage[data-view="depth"] { height: 360px; }
   .hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
