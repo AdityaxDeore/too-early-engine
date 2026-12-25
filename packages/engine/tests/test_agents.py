@@ -10,7 +10,7 @@ from too_early_engine.meter import RunMeter
 from too_early_engine.models import AnalysisResult
 from too_early_engine.orchestrator import DAG, CycleError, Step, StepOutcome
 
-PIPELINE = ["retrieve", "matchmaker", "historian", "coroner", "competitor_analyst", "scout", "critic",
+PIPELINE = ["matchmaker", "retrieve", "historian", "coroner", "competitor_analyst", "scout", "critic",
             "innovator", "judge", "experiment_coach"]
 
 GLASS_TEXT = (
@@ -71,7 +71,28 @@ async def test_founder_mode_without_idea_matches_old_ideas(demo_settings: Settin
         AnalyzeRequest(idea="", mode="founder", founder_profile={"interests": ["cars"]})
     )
     assert result.founder_brief and result.founder_brief.matched_ideas
-    assert result.verdict.label == "insufficient_evidence" and result.attempts == []
+    # No idea: the run analyses the closest matched idea instead of returning an empty shell.
+    assert result.idea == "" and result.attempts and result.blockers
+    assert result.verdict.summary.startswith("No idea given; analysed the closest match")
+    assert result.founder_brief.first_experiment is not None
+
+
+async def test_founder_no_idea_on_seed_stays_on_the_matched_tag() -> None:
+    result = await Engine(Settings(force_demo=True)).analyze(
+        AnalyzeRequest(idea="", mode="founder", founder_profile={"interests": ["wearables", "glasses"]})
+    )
+    assert result.attempts and all("Glass" in a.name or "Holo" in a.name or "Magic Leap" in a.name or "Meta" in a.name
+                                   for a in result.attempts)
+    assert result.founder_brief is not None and result.founder_brief.twist
+
+
+async def test_founder_mode_without_idea_and_no_match_is_honest(demo_settings: Settings) -> None:
+    result = await Engine(demo_settings).analyze(
+        AnalyzeRequest(idea="", mode="founder", founder_profile={"interests": ["xylophone tuning"]})
+    )
+    assert result.founder_brief is not None and result.founder_brief.matched_ideas == []
+    assert result.attempts == [] and result.verdict.label == "insufficient_evidence"
+    assert "nothing in the corpus matched" in result.verdict.summary
 
 
 async def test_model_output_is_grounded_hallucinations_dropped() -> None:

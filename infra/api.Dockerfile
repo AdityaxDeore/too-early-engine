@@ -4,7 +4,8 @@ FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
-    PYTHONPATH=/app/services/api:/app/packages/engine
+    PYTHONPATH=/app/services/api:/app/packages/engine \
+    SEED_DIR=/app/data/seed
 
 WORKDIR /app
 COPY services/api/requirements.txt services/api/requirements.txt
@@ -12,6 +13,8 @@ RUN pip install -r services/api/requirements.txt
 
 COPY packages/engine/too_early_engine packages/engine/too_early_engine
 COPY services/api/app services/api/app
+# The sourced seed corpus ships in the image; without it the engine falls back to a 5-row demo set.
+COPY data/seed data/seed
 
 RUN useradd --uid 10001 --no-create-home app
 USER app

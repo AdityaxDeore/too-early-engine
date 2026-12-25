@@ -103,13 +103,26 @@ describe("sample data", () => {
       expect(s.founder_brief === null).toBe(mode === "verdict");
       for (const a of s.attempts) expect(safeHref(a.source_url)).not.toBeNull();
       for (const b of s.blockers) {
-        expect(safeHref(b.evidence.source_url)).not.toBeNull();
+        if (b.evidence) expect(safeHref(b.evidence.source_url)).not.toBeNull();
         expect(s.attempts.some((a) => a.name === b.attempt_name)).toBe(true);
       }
       for (const w of s.wake_conditions) expect(safeHref(w.source_url)).not.toBeNull();
       for (const c of s.competitors) expect(safeHref(c.source_url)).not.toBeNull();
     });
   }
+  it("is a recorded engine run with real evidence, not hand-written statuses", () => {
+    const s = getSample("verdict");
+    expect(s.run_id).toBe("sample-smart-glasses");
+    expect(s.trace.map((t) => t.step)).toContain("scout");
+    const known = s.blockers.filter((b) => b.status !== "unknown");
+    expect(known.length).toBeGreaterThan(0);
+    expect(known.every((b) => b.evidence !== null)).toBe(true);
+  });
+  it("renders blockers without evidence instead of crashing", () => {
+    const s = getSample("verdict");
+    expect(s.blockers.some((b) => b.evidence === null)).toBe(true);
+    expect(toMarkdown(s, "sample")).toContain("no dated metric on record yet");
+  });
   it("invents no quotes", () => {
     expect(getSample("verdict").blockers.every((b) => b.quote === null)).toBe(true);
   });

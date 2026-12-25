@@ -2,4 +2,5 @@
 !services/api/requirements.txt
 !services/api/app/**
 !packages/engine/too_early_engine/**
+!data/seed/*.json
 **/__pycache__

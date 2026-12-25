@@ -28,11 +28,13 @@ def _founder(ctx: RunContext) -> bool:
 
 
 def build_dag() -> DAG[RunContext]:
-    """Independent steps share a level and run in parallel (e.g. retrieve || matchmaker)."""
+    """Independent steps share a level and run in parallel (e.g. coroner || competitor_analyst)."""
     return DAG(
         [
-            Step("retrieve", retrieve),
             Step("matchmaker", matchmaker, when=_founder, required=False),
+            # Retrieval waits for the (deterministic, fast) matchmaker so a founder run with no idea
+            # can analyse the closest matched idea instead of returning an empty brief.
+            Step("retrieve", retrieve, deps=("matchmaker",)),
             Step("historian", historian, deps=("retrieve",)),
             Step("coroner", coroner, deps=("historian",)),
             Step("competitor_analyst", competitor_analyst, deps=("historian",), when=_founder, required=False),
@@ -80,6 +82,7 @@ class Engine:
         ctx = RunContext(
             request=request,
             idea=idea,
+            subject=idea,
             corpus=self.corpus,
             retriever=self.retriever,
             router=self.router,

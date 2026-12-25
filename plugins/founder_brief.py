@@ -68,7 +68,7 @@ def _items(result: Mapping[str, Any], key: str) -> list[Mapping[str, Any]]:
 
 
 def _header(result: Mapping[str, Any]) -> list[str]:
-    lines = [f"# Founder brief: {_text(result.get('idea')) or 'untitled idea'}", ""]
+    lines = [f"# Founder brief: {_text(result.get('idea')) or 'ideas matched to your profile'}", ""]
     if result.get("demo"):
         lines += [
             "> **Demo result.** Generated offline from seed data with deterministic "

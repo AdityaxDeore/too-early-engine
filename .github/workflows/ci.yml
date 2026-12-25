@@ -40,6 +40,13 @@ jobs:
             # 5 = no tests collected
             if [ "$code" -ne 0 ] && [ "$code" -ne 5 ]; then exit "$code"; fi
           done
+      - name: Real-engine temporal eval (offline smoke)
+        run: python -m evals.runner --engine --out evals/reports > /dev/null
+      - name: Plugins tests (MCP server, brief export, manifest)
+        working-directory: plugins
+        run: |
+          pip install "mcp>=2.4,<3"
+          python -m pytest -q
       - name: Compose file is valid
         env:
           POSTGRES_PASSWORD: ci-only
@@ -56,12 +63,12 @@ jobs:
         if: steps.web.outputs.present == 'true'
         with:
           node-version: "22"
-      - name: Install and build
+      - name: Install, typecheck, test, build
         if: steps.web.outputs.present == 'true'
         working-directory: apps/web
         run: |
           if [ -f pnpm-lock.yaml ]; then
-            corepack enable && pnpm install --frozen-lockfile && pnpm build
+            corepack enable && pnpm install --frozen-lockfile && pnpm typecheck && pnpm test && pnpm build
           else
-            npm ci && npm run build
+            npm ci && npm run typecheck && npm test && npm run build
           fi

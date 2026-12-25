@@ -68,12 +68,16 @@ async def matchmaker(ctx: RunContext) -> StepOutcome:
             continue
         kind, status, evidence = found
         overlap = len(terms & set(tokenize(f"{' '.join(seed.idea_tags)} {seed.summary}")))
+        if terms and not overlap:
+            continue  # unrelated to anything the founder wrote; an empty profile still sees every match
         score = overlap + (2.0 if status == "cleared" else 1.0)
         line = f"{seed.name}{_year(seed)}: {seed.summary} Blocker '{kind}' now {status} ({evidence})."
         scored.append((score, seed, line))
     scored.sort(key=lambda t: (-t[0], t[1].name))
     top = scored[:MAX_MATCHES]
     ctx.matched_seeds = [s for _, s, _ in top]
+    if not ctx.idea and top and top[0][1].idea_tags:
+        ctx.subject = top[0][1].idea_tags[0]
     ctx.matched_ideas = [line for _, _, line in top]
     return StepOutcome(
         f"deterministic: {len(top)} old ideas with a cleared/almost blocker matched to profile "
@@ -226,7 +230,7 @@ def _extractive_experiment(ctx: RunContext, subject: str, entry: LedgerEntry | N
 
 
 async def experiment_coach(ctx: RunContext) -> StepOutcome:
-    subject = ctx.idea or (ctx.matched_seeds[0].name if ctx.matched_seeds else "")
+    subject = ctx.subject
     if not subject:
         return StepOutcome("no idea or matched idea to test", "skipped")
     entries = _improvement_entries(ctx)

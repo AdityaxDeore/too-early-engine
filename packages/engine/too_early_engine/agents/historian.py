@@ -24,14 +24,18 @@ class HistorianOut(BaseModel):
 
 
 async def retrieve(ctx: RunContext) -> StepOutcome:
-    if not ctx.idea:
-        return StepOutcome("no idea given; retrieval skipped", "skipped")
-    ctx.hits = collapse_by_group(ctx.retriever.search(ctx.idea, k=24))[:MAX_ATTEMPTS]
+    if not ctx.subject:
+        return StepOutcome("no idea given and no matched idea; retrieval skipped", "skipped")
+    hits = collapse_by_group(ctx.retriever.search(ctx.subject, k=24))
+    if ctx.subject != ctx.idea:  # subject is a matched idea tag: keep attempts that carry that exact tag
+        hits = [h for h in hits if ctx.subject in h.doc.meta.get("tags", "").split(", ")]
+    ctx.hits = hits[:MAX_ATTEMPTS]
     budget = TOKEN_BUDGETS["historian"]
-    ctx.passages = shrink_context(ctx.idea, ctx.hits, budget)
+    ctx.passages = shrink_context(ctx.subject, ctx.hits, budget)
     used = sum(p.tokens for p in ctx.passages)
+    via = "" if ctx.subject == ctx.idea else f" for matched idea '{ctx.subject}'"
     return StepOutcome(
-        f"hybrid BM25+vector RRF: {len(ctx.hits)} attempts matched; context {used}/{budget} tokens"
+        f"hybrid BM25+vector RRF{via}: {len(ctx.hits)} attempts matched; context {used}/{budget} tokens"
     )
 
 

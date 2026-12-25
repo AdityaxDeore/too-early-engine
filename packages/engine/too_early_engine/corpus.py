@@ -55,7 +55,8 @@ class SeedMetric:
     as_of: str
     source_url: str
     kinds: tuple[str, ...] = ()
-    keywords: tuple[str, ...] = ()
+    keywords: tuple[str, ...] = ()  # idea-tag phrases this metric speaks to (domain gate)
+    detail_terms: tuple[str, ...] = ()  # if set, the blocker text must mention one of these
     threshold: float | None = None
     higher_is_better: bool = True
     history: tuple[tuple[str, float], ...] = ()
@@ -174,6 +175,7 @@ def parse_metrics(rows: Iterable[Any]) -> tuple[SeedMetric, ...]:
                 source_url=url,
                 kinds=tuple(k for k in kinds if k in BLOCKER_KINDS),
                 keywords=_tuple_str(row.get("keywords") or row.get("tags")),
+                detail_terms=_tuple_str(row.get("detail_terms")),
                 threshold=_float_or_none(row.get("threshold")),
                 higher_is_better=bool(row.get("higher_is_better", True)),
                 history=tuple(history),

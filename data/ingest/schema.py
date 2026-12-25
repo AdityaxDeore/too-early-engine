@@ -108,4 +108,49 @@ def validate_metric(row: Any) -> list[str]:
         errors.append("as_of must be YYYY-MM-DD")
     if not is_https_url(row.get("source_url")):
         errors.append("source_url must be an https URL")
+    errors.extend(validate_binding(row))
+    return errors
+
+
+def _str_list(value: Any) -> bool:
+    return isinstance(value, list) and all(_nonempty_str(v) for v in value)
+
+
+def _iso_date(value: Any) -> bool:
+    try:
+        return dt.date.fromisoformat(str(value)) <= dt.date.today()
+    except ValueError:
+        return False
+
+
+def validate_binding(row: dict[str, Any]) -> list[str]:
+    """Fields that let the engine bind a metric to a blocker. No kinds => trend-only metric."""
+    errors: list[str] = []
+    if "kind" in row:
+        errors.append("use kinds[] (list), not kind")
+    kinds = row.get("kinds")
+    if kinds is None:
+        return errors
+    if not _str_list(kinds) or not kinds or any(k not in BLOCKER_KINDS for k in kinds):
+        errors.append("kinds must be a non-empty list of blocker kinds")
+    if not _str_list(row.get("keywords")) or not row.get("keywords"):
+        errors.append("a metric with kinds needs domain keywords (idea-tag phrases)")
+    if "detail_terms" in row and not _str_list(row["detail_terms"]):
+        errors.append("detail_terms must be a list of strings")
+    if not isinstance(row.get("higher_is_better"), bool):
+        errors.append("a metric with kinds must state higher_is_better")
+    if row.get("threshold") is not None:
+        if not is_https_url(row.get("threshold_source_url")) or not _nonempty_str(row.get("threshold_note")):
+            errors.append("threshold needs threshold_source_url and threshold_note")
+    for point in row.get("history") or []:
+        if not isinstance(point, dict):
+            errors.append("history point is not an object")
+            continue
+        value = point.get("value")
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            errors.append("history value must be numeric")
+        if not _iso_date(point.get("as_of")):
+            errors.append("history as_of must be a past YYYY-MM-DD date")
+        if not is_https_url(point.get("source_url")) or not _nonempty_str(point.get("label")):
+            errors.append("history point needs label and https source_url")
     return errors
