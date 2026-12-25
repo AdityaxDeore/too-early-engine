@@ -51,6 +51,15 @@ async def test_founder_brief_renders_markdown(fake_api: Any) -> None:
                                        "time": "weeks", "location": "Pune"}
 
 
+async def test_founder_brief_without_idea_matches_profile(fake_api: Any) -> None:
+    result = await _call("founder_brief", {"interests": ["wearables"]})
+    assert not result.is_error
+    assert fake_api.requests[-1]["body"]["idea"] == ""
+    assert fake_api.requests[-1]["body"]["founder_profile"]["interests"] == ["wearables"]
+    empty = await _call("founder_brief", {})
+    assert empty.is_error and "skills/interests" in _text(empty)
+
+
 async def test_wake_conditions_by_run_id(fake_api: Any) -> None:
     result = await _call("check_wake_conditions", {"run_id": "00000000-0000-4000-8000-000000000001"})
     data = result.structured_content

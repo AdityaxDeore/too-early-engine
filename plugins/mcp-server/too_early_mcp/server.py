@@ -65,7 +65,7 @@ def analyze_idea(idea: str, budget_usd: float = 0.5) -> dict[str, Any]:
 
 @mcp.tool()
 def founder_brief(
-    idea: str,
+    idea: str = "",
     skills: list[str] | None = None,
     interests: list[str] | None = None,
     budget: Literal["low", "medium", "high"] = "low",
@@ -75,7 +75,8 @@ def founder_brief(
 ) -> dict[str, Any]:
     """Run Founder Mode and return a one-page markdown brief: verdict, competitors and
     weak points, improvements, a twist from a cleared blocker, first cheap experiment
-    and kill criterion, with evidence links."""
+    and kill criterion, with evidence links. With no idea, pass skills or interests and
+    the engine analyses the old idea that best matches them."""
     if budget_usd <= 0:
         raise ToolError("invalid_input: budget_usd must be positive")
     profile = {
@@ -85,8 +86,10 @@ def founder_brief(
         "time": time,
         "location": location or "",
     }
+    if not idea.strip() and not (skills or interests):
+        raise ToolError("invalid_input: pass an idea, or skills/interests to match old ideas to")
     result = _analysis(
-        {"idea": _idea(idea), "mode": "founder", "budget_usd": budget_usd, "founder_profile": profile}
+        {"idea": _idea(idea) if idea.strip() else "", "mode": "founder", "budget_usd": budget_usd, "founder_profile": profile}
     )
     try:
         markdown = render_brief(result)

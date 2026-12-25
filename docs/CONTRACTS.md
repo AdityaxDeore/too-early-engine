@@ -55,3 +55,20 @@ over hard failure when a provider dies mid-run.
 Array of attempts with `idea_tags[]`, `blockers[]` (kind/detail/quote|null),
 `source_url`, `source_title`. Trend metrics in `data/seed/metrics.json`.
 Engine must run on seed alone with zero keys.
+
+## v1.1 additive errata (lead, 25 Dec 2026)
+No shape in v1 changes. These record what the integrated build does and
+clients must already handle:
+- Error codes beyond the four above, same body shape: `unauthorized` 401
+  (missing or invalid API key when keys are required), `not_found` 404
+  (unknown run id or route), `internal` 500. Contract codes map to
+  `invalid_input` 422 (request-body validation errors included),
+  `budget_exceeded` 402, `rate_limited` 429, `provider_down` 503.
+- `blockers[].evidence` is `null` when no dated, sourced metric in the
+  registry speaks to that blocker; its `status` is then `unknown`.
+- Founder mode with an empty `idea` and a `founder_profile`: the engine
+  analyses the closest matched old idea; `idea` in the result stays `""`
+  and `verdict.summary` names the match.
+- `GET /v1/evals/summary` with `status: "ok"` also returns `source` (report
+  path) and, when present, `engine_temporal` (the real-engine temporal
+  cutoff eval report).

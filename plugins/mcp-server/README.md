@@ -13,7 +13,7 @@ Built on the official `mcp` Python SDK (2.x, `MCPServer`).
 | Tool | API call | Returns |
 | --- | --- | --- |
 | `analyze_idea(idea, budget_usd=0.5)` | `POST /v1/analyze` (verdict) | Full `AnalysisResult`, same shape as the API |
-| `founder_brief(idea, skills?, interests?, budget?, time?, location?, budget_usd=0.5)` | `POST /v1/analyze` (founder) | `run_id`, `demo`, `verdict`, `brief_markdown` (one-page brief) |
+| `founder_brief(idea?, skills?, interests?, budget?, time?, location?, budget_usd=0.5)` (no idea: pass skills or interests) | `POST /v1/analyze` (founder) | `run_id`, `demo`, `verdict`, `brief_markdown` (one-page brief) |
 | `check_wake_conditions(idea? \| run_id?)` | `GET /v1/runs/{id}` or `POST /v1/analyze` | `wake_conditions[]` plus verdict and demo flag |
 | `trend_metrics(metric?)` | `GET /v1/metrics/trends` | `metrics[]`, optionally filtered by name |
 
