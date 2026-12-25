@@ -4,7 +4,6 @@ import json
 
 import httpx
 import pytest
-
 from too_early_engine.config import Settings
 from too_early_engine.embeddings import HashEmbedder, ProviderEmbedder, make_embedder
 from too_early_engine.pipeline import Engine
