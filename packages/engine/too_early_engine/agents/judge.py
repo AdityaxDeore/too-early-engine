@@ -15,13 +15,6 @@ def rule_verdict(ctx: RunContext) -> tuple[str, float]:
     """Deterministic label + confidence from the ledger. The Judge cannot override it."""
     if not ctx.attempts:
         return "insufficient_evidence", 0.1
-    almost = [e for e in entries if e.status == "almost" and e.evidence]
-    if almost:
-        e = almost[0]
-        return (
-            f"The {e.kind} blocker that stopped {e.attempt_name} is only almost cleared: "
-            f"{e.evidence.metric} at {e.evidence.value} ({e.evidence.as_of}) has not reached the registry threshold."  # type: ignore[union-attr]
-        )
     if any(a.outcome == "succeeded" for a in ctx.attempts):
         return "already_exists", 0.7
     entries = ctx.ledger.entries
@@ -66,6 +59,13 @@ def extractive_counterargument(ctx: RunContext) -> str:
         return (
             f"{len(unknown)} of {len(entries)} recorded blockers ({', '.join(kinds)}) have no dated evidence "
             "that they have cleared, so the same causes could stop this idea again."
+        )
+    almost = [e for e in entries if e.status == "almost" and e.evidence]
+    if almost:
+        e = almost[0]
+        return (
+            f"The {e.kind} blocker that stopped {e.attempt_name} is only almost cleared: "
+            f"{e.evidence.metric} at {e.evidence.value} ({e.evidence.as_of}) has not reached the registry threshold."  # type: ignore[union-attr]
         )
     if any(a.outcome == "succeeded" for a in ctx.attempts):
         return "A sourced attempt already succeeded, so a new entrant must beat an incumbent rather than a blocker."

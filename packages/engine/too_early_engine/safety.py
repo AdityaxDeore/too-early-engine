@@ -35,15 +35,25 @@ DATA_POLICY = (
 )
 
 
+_SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
+
+
 def strip_instructions(text: str) -> tuple[str, int]:
-    """Remove instruction-like lines from untrusted text; return (clean, removed_count)."""
-    kept, removed = [], 0
+    """Remove instruction-like sentences from untrusted text; return (clean, removed_count).
+
+    Works per sentence so facts sharing a line with an injection survive.
+    """
+    kept_lines, removed = [], 0
     for line in _CONTROL.sub("", text).splitlines():
-        if _INSTRUCTION_LINE.search(line):
-            removed += 1
-            continue
-        kept.append(_DELIMITER.sub(" ", line))
-    return "\n".join(kept).strip(), removed
+        kept = []
+        for sentence in _SENTENCE_SPLIT.split(line):
+            if _INSTRUCTION_LINE.search(sentence):
+                removed += 1
+            else:
+                kept.append(_DELIMITER.sub(" ", sentence))
+        if kept:
+            kept_lines.append(" ".join(kept))
+    return "\n".join(kept_lines).strip(), removed
 
 
 def wrap_untrusted(text: str, source_id: str) -> str:
@@ -57,7 +67,7 @@ def wrap_untrusted(text: str, source_id: str) -> str:
 
 _EMAIL = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 _CARD = re.compile(r"\b(?:\d[ -]?){13,19}\b")
-_PHONE = re.compile(r"(?<!\w)(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3,5}\)?[\s.-]?)\d{3,4}[\s.-]?\d{3,4}(?!\w)")
+_PHONE = re.compile(r"(?<!\w)(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{2,5}\)?[\s.-]?)?\d{3,5}[\s.-]?\d{3,5}(?!\w)")
 _SSN = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
 _AADHAAR = re.compile(r"\b\d{4}\s\d{4}\s\d{4}\b")
 
