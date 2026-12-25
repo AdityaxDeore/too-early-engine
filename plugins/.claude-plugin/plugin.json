@@ -1,0 +1,18 @@
+{
+  "name": "too-early-engine",
+  "displayName": "Too Early Engine",
+  "version": "0.1.0",
+  "description": "Find earlier attempts at an idea, why they failed, and whether those blockers have cleared, with sources. MCP tools plus a skill that presents results honestly.",
+  "keywords": ["startups", "ideas", "research", "mcp"],
+  "skills": ["./claude-skill/"],
+  "mcpServers": {
+    "too-early-engine": {
+      "command": "uvx",
+      "args": ["--from", "${CLAUDE_PLUGIN_ROOT}/mcp-server", "too-early-mcp"],
+      "env": {
+        "TOO_EARLY_API_URL": "${TOO_EARLY_API_URL:-http://localhost:8000}",
+        "TOO_EARLY_API_KEY": "${TOO_EARLY_API_KEY:-}"
+      }
+    }
+  }
+}
