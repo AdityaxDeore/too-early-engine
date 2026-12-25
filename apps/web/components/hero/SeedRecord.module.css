@@ -1,0 +1,15 @@
+.record { margin: 0; }
+.chart { width: 100%; height: auto; overflow: visible; }
+.axis { stroke: var(--color-rule-strong); stroke-width: 1; }
+.tick { stroke: var(--color-rule-strong); stroke-width: 1; }
+.now { stroke: var(--color-accent); stroke-width: 1.5; }
+.year { fill: var(--color-muted); font-family: var(--font-outlier); font-size: var(--text-xs); }
+.mark { transition: opacity var(--dur-long) var(--ease-out); }
+.mark[data-shape="crystal"] { fill: var(--color-frozen); }
+.mark[data-shape="drop"] { fill: var(--color-awake); }
+.mark[data-shape="ring"] { fill: none; stroke: var(--color-dormant); stroke-width: 1.6; }
+.chart[data-filtering] .mark { opacity: 0.22; }
+.chart[data-filtering] .mark[data-lit] { opacity: 1; }
+.caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.count { color: var(--color-ink-2); }
+@media (prefers-reduced-motion: reduce) { .mark { transition: opacity var(--dur-micro) linear; } }

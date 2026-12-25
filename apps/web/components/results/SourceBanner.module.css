@@ -1,0 +1,6 @@
+.banner { padding: var(--space-md) var(--space-lg); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.banner[data-source="sample"] { border-color: var(--color-accent); }
+.head { font-weight: 600; color: var(--color-ink); }
+.banner[data-source="sample"] .head { color: var(--color-accent); }
+.note { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); max-width: 70ch; }
+.live { font-size: var(--text-sm); color: var(--color-muted); overflow-wrap: anywhere; }

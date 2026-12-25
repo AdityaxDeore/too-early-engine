@@ -1,0 +1,6 @@
+.form { padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.title { font-size: var(--text-title); margin-bottom: var(--space-lg); }
+.fields { display: grid; gap: var(--space-md); }
+.fields :global(.label) { margin-bottom: var(--space-xs); }
+.fields :global(.btn) { width: 100%; }
+.select { cursor: pointer; }

@@ -1,0 +1,6 @@
+.nav { padding-block: var(--space-lg); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.health { font-size: var(--text-sm); color: var(--color-muted); text-align: right; }
+.health[data-state="up"] { color: var(--color-awake); }
+.health[data-state="demo"] { color: var(--color-melt); }
+@media (max-width: 40rem) { .health { max-width: 22ch; } }

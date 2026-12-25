@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Too Early">
+  <rect width="64" height="64" rx="0" fill="#13213a"/>
+  <path d="M16 40h32" stroke="#3a4f6e" stroke-width="2"/>
+  <path d="M22 40 27 32l5 8-5 8z" fill="#dcebf5"/>
+  <circle cx="42" cy="40" r="5" fill="#f2b45a"/>
+</svg>

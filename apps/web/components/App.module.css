@@ -1,0 +1,5 @@
+.region { scroll-margin-top: var(--space-lg); }
+.region:focus { outline: none; }
+.region:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.pending { padding-block: var(--section-gap-s); display: grid; gap: var(--space-xl); }
+.pendingTitle { font-size: var(--text-section); }
