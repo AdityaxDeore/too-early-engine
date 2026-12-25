@@ -1,0 +1,793 @@
+[
+  {
+    "name": "Google Glass",
+    "year": 2013,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Head-mounted display with camera sold to 'Explorers' for about $1,500. Consumer sales stopped in 2015; an enterprise edition continued until Google ended it in 2023.",
+    "idea_tags": ["smart glasses", "augmented reality", "wearables", "head-mounted display", "navigation"],
+    "blockers": [
+      {"kind": "cost", "detail": "Explorer Edition price of about $1,500 kept it out of mainstream reach.", "quote": null},
+      {"kind": "demand", "detail": "Privacy backlash over the always-on camera; some venues banned wearers.", "quote": null},
+      {"kind": "battery", "detail": "Short battery life under continuous use.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Google_Glass",
+    "source_title": "Google Glass - Wikipedia"
+  },
+  {
+    "name": "Microsoft HoloLens",
+    "year": 2016,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Untethered mixed-reality headset aimed at developers and enterprise. Microsoft ended HoloLens 2 production in 2024.",
+    "idea_tags": ["smart glasses", "augmented reality", "mixed reality", "head-mounted display", "enterprise"],
+    "blockers": [
+      {"kind": "cost", "detail": "Thousands of dollars per headset limited it to enterprise pilots.", "quote": null},
+      {"kind": "tech", "detail": "Narrow holographic field of view and bulky form factor.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Microsoft_HoloLens",
+    "source_title": "Microsoft HoloLens - Wikipedia"
+  },
+  {
+    "name": "Magic Leap One",
+    "year": 2018,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Heavily funded consumer AR headset that sold far below expectations; the company later refocused on enterprise customers.",
+    "idea_tags": ["smart glasses", "augmented reality", "mixed reality", "head-mounted display"],
+    "blockers": [
+      {"kind": "cost", "detail": "Launch price of about $2,300 for a developer-grade device.", "quote": null},
+      {"kind": "demand", "detail": "Few compelling consumer applications at launch.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Magic_Leap",
+    "source_title": "Magic Leap - Wikipedia"
+  },
+  {
+    "name": "AT&T Picturephone",
+    "year": 1964,
+    "type": "product",
+    "outcome": "failed",
+    "summary": "Bell System video telephone demonstrated at the 1964 World's Fair and offered commercially from 1970; it attracted very few subscribers.",
+    "idea_tags": ["video calling", "telecommunications", "video telephony"],
+    "blockers": [
+      {"kind": "cost", "detail": "Monthly service charges were very high for consumers and businesses.", "quote": null},
+      {"kind": "distribution", "detail": "Network effect problem: a video phone is useless when few others own one.", "quote": null},
+      {"kind": "tech", "detail": "Analog video needed far more bandwidth than the voice network was built for.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Picturephone",
+    "source_title": "Picturephone - Wikipedia"
+  },
+  {
+    "name": "Skype",
+    "year": 2003,
+    "type": "startup",
+    "outcome": "succeeded",
+    "summary": "Peer-to-peer internet calling software that added video calls and grew to hundreds of millions of users before Microsoft bought it in 2011.",
+    "idea_tags": ["video calling", "voip", "telecommunications", "video telephony"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/Skype",
+    "source_title": "Skype - Wikipedia"
+  },
+  {
+    "name": "Rocket eBook",
+    "year": 1998,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Early handheld e-book reader from NuvoMedia with a backlit LCD screen. The line was sold off and discontinued after the e-book market failed to take off.",
+    "idea_tags": ["e-reader", "e-books", "handheld", "publishing"],
+    "blockers": [
+      {"kind": "tech", "detail": "LCD screens were tiring to read for long periods compared with paper.", "quote": null},
+      {"kind": "distribution", "detail": "Small catalogue of titles available in the device's format.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Rocket_eBook",
+    "source_title": "Rocket eBook - Wikipedia"
+  },
+  {
+    "name": "Sony Librie",
+    "year": 2004,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "First consumer e-reader to use an E Ink electronic paper display, sold in Japan. Restrictive content rental limited its appeal.",
+    "idea_tags": ["e-reader", "e-books", "electronic paper", "publishing"],
+    "blockers": [
+      {"kind": "distribution", "detail": "Limited catalogue and time-limited e-book rentals.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Sony_Librie",
+    "source_title": "Sony Librie - Wikipedia"
+  },
+  {
+    "name": "Sony Reader",
+    "year": 2006,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "E Ink e-reader line sold outside Japan from 2006; Sony left the e-reader market in 2014 after losing ground to Kindle.",
+    "idea_tags": ["e-reader", "e-books", "electronic paper", "publishing"],
+    "blockers": [
+      {"kind": "distribution", "detail": "Lacked a built-in wireless store and the large catalogue that competitors offered.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Sony_Reader",
+    "source_title": "Sony Reader - Wikipedia"
+  },
+  {
+    "name": "Amazon Kindle",
+    "year": 2007,
+    "type": "product",
+    "outcome": "succeeded",
+    "summary": "E Ink reader with free built-in cellular access to Amazon's book store; became the dominant e-reader line.",
+    "idea_tags": ["e-reader", "e-books", "electronic paper", "publishing"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/Amazon_Kindle",
+    "source_title": "Amazon Kindle - Wikipedia"
+  },
+  {
+    "name": "GO Corporation (PenPoint)",
+    "year": 1987,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Pen-computing startup that built the PenPoint operating system for tablet computers; it was sold to AT&T in 1994 and the effort was shut down.",
+    "idea_tags": ["tablet", "pen computing", "mobile computing", "operating system"],
+    "blockers": [
+      {"kind": "tech", "detail": "Handwriting recognition and portable hardware were immature.", "quote": null},
+      {"kind": "distribution", "detail": "Competing against Microsoft's pen extensions for Windows.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/GO_Corporation",
+    "source_title": "GO Corporation - Wikipedia"
+  },
+  {
+    "name": "Apple Newton",
+    "year": 1993,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Apple's personal digital assistant with handwriting input; discontinued in 1998.",
+    "idea_tags": ["tablet", "pda", "pen computing", "handwriting recognition", "mobile computing"],
+    "blockers": [
+      {"kind": "tech", "detail": "Early handwriting recognition was unreliable and widely mocked.", "quote": null},
+      {"kind": "cost", "detail": "Priced high for a device with limited uses.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Apple_Newton",
+    "source_title": "Apple Newton - Wikipedia"
+  },
+  {
+    "name": "PalmPilot",
+    "year": 1996,
+    "type": "product",
+    "outcome": "succeeded",
+    "summary": "Small, cheaper PDA with simplified Graffiti handwriting input; it popularised the handheld organiser.",
+    "idea_tags": ["pda", "pen computing", "handwriting recognition", "mobile computing"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/PalmPilot",
+    "source_title": "PalmPilot - Wikipedia"
+  },
+  {
+    "name": "iPad",
+    "year": 2010,
+    "type": "product",
+    "outcome": "succeeded",
+    "summary": "Apple's multi-touch tablet built on the iPhone software platform; it created the mass-market tablet category.",
+    "idea_tags": ["tablet", "mobile computing", "touchscreen"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/IPad",
+    "source_title": "iPad - Wikipedia"
+  },
+  {
+    "name": "IBM Simon",
+    "year": 1994,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Touchscreen cellular phone with PDA features, often called the first smartphone; withdrawn after a short time on sale.",
+    "idea_tags": ["smartphone", "mobile computing", "touchscreen", "pda"],
+    "blockers": [
+      {"kind": "battery", "detail": "Battery lasted only about an hour of use.", "quote": null},
+      {"kind": "cost", "detail": "High price with a carrier contract.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/IBM_Simon",
+    "source_title": "IBM Simon - Wikipedia"
+  },
+  {
+    "name": "iPhone (1st generation)",
+    "year": 2007,
+    "type": "product",
+    "outcome": "succeeded",
+    "summary": "Apple's first multi-touch smartphone, which reshaped the mobile phone market.",
+    "idea_tags": ["smartphone", "mobile computing", "touchscreen"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+    "source_title": "iPhone (1st generation) - Wikipedia"
+  },
+  {
+    "name": "Sega VR",
+    "year": 1993,
+    "type": "product",
+    "outcome": "failed",
+    "summary": "Virtual reality headset for the Sega Genesis announced in 1993 and never released.",
+    "idea_tags": ["virtual reality", "gaming", "head-mounted display"],
+    "blockers": [
+      {"kind": "tech", "detail": "Concerns that users could be hurt or made ill, with hardware unable to deliver convincing VR.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Sega_VR",
+    "source_title": "Sega VR - Wikipedia"
+  },
+  {
+    "name": "Nintendo Virtual Boy",
+    "year": 1995,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Stereoscopic 3D console with a red monochrome display; discontinued within about a year after poor sales.",
+    "idea_tags": ["virtual reality", "gaming", "3d display"],
+    "blockers": [
+      {"kind": "tech", "detail": "Red monochrome display and discomfort during play.", "quote": null},
+      {"kind": "demand", "detail": "Weak game library and poor sales.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Virtual_Boy",
+    "source_title": "Virtual Boy - Wikipedia"
+  },
+  {
+    "name": "Meta Quest 2",
+    "year": 2020,
+    "type": "product",
+    "outcome": "succeeded",
+    "summary": "Standalone VR headset at a consumer price; the best-selling VR headset of its generation.",
+    "idea_tags": ["virtual reality", "gaming", "head-mounted display"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/Meta_Quest_2",
+    "source_title": "Meta Quest 2 - Wikipedia"
+  },
+  {
+    "name": "Sinclair C5",
+    "year": 1985,
+    "type": "product",
+    "outcome": "failed",
+    "summary": "Battery-assisted electric tricycle from Sinclair Vehicles; production stopped the same year after very weak sales.",
+    "idea_tags": ["electric vehicles", "personal transport", "micromobility"],
+    "blockers": [
+      {"kind": "battery", "detail": "Lead-acid battery gave limited range and speed.", "quote": null},
+      {"kind": "demand", "detail": "Public saw it as unsafe and impractical in traffic and weather.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Sinclair_C5",
+    "source_title": "Sinclair C5 - Wikipedia"
+  },
+  {
+    "name": "General Motors EV1",
+    "year": 1996,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Mass-produced electric car leased in California and Arizona; GM ended the programme and crushed most of the cars.",
+    "idea_tags": ["electric vehicles", "automotive", "batteries"],
+    "blockers": [
+      {"kind": "battery", "detail": "Lead-acid and early NiMH packs gave limited range.", "quote": null},
+      {"kind": "cost", "detail": "GM said the programme could not be made profitable.", "quote": null},
+      {"kind": "law", "detail": "California's zero-emission vehicle mandate that prompted it was weakened.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/General_Motors_EV1",
+    "source_title": "General Motors EV1 - Wikipedia"
+  },
+  {
+    "name": "Better Place",
+    "year": 2007,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Venture-backed company building battery-swap stations and charging networks for electric cars; filed for bankruptcy in 2013.",
+    "idea_tags": ["electric vehicles", "battery swapping", "charging infrastructure"],
+    "blockers": [
+      {"kind": "cost", "detail": "Swap stations were expensive to build ahead of demand.", "quote": null},
+      {"kind": "distribution", "detail": "Only one car model supported its swappable battery.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Better_Place_(company)",
+    "source_title": "Better Place (company) - Wikipedia"
+  },
+  {
+    "name": "Fisker Automotive",
+    "year": 2007,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Maker of the Karma plug-in hybrid luxury car; filed for bankruptcy in 2013 after its battery supplier collapsed.",
+    "idea_tags": ["electric vehicles", "automotive", "plug-in hybrid"],
+    "blockers": [
+      {"kind": "battery", "detail": "Its battery supplier A123 Systems went bankrupt, halting production.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Fisker_Automotive",
+    "source_title": "Fisker Automotive - Wikipedia"
+  },
+  {
+    "name": "Tesla Model S",
+    "year": 2012,
+    "type": "product",
+    "outcome": "succeeded",
+    "summary": "Long-range lithium-ion electric sedan that showed electric cars could compete at the premium end of the market.",
+    "idea_tags": ["electric vehicles", "automotive", "batteries"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/Tesla_Model_S",
+    "source_title": "Tesla Model S - Wikipedia"
+  },
+  {
+    "name": "Toyota Mirai",
+    "year": 2014,
+    "type": "product",
+    "outcome": "unknown",
+    "summary": "Hydrogen fuel-cell car still on sale, but with small volumes compared with battery electric cars.",
+    "idea_tags": ["hydrogen", "fuel cell", "automotive"],
+    "blockers": [
+      {"kind": "distribution", "detail": "Very few hydrogen refuelling stations.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Toyota_Mirai",
+    "source_title": "Toyota Mirai - Wikipedia"
+  },
+  {
+    "name": "Consumer 3D television",
+    "year": 2010,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Major TV makers pushed stereoscopic 3D sets from around 2010; by 2017 the big brands had stopped making them.",
+    "idea_tags": ["3d tv", "3d display", "television", "home entertainment"],
+    "blockers": [
+      {"kind": "demand", "detail": "Viewers disliked wearing glasses and found little 3D content worth watching.", "quote": null},
+      {"kind": "distribution", "detail": "Little broadcast and streaming 3D content.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/3D_television",
+    "source_title": "3D television - Wikipedia"
+  },
+  {
+    "name": "Webvan",
+    "year": 1996,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Online grocery delivery company that built large automated warehouses and expanded quickly; went bankrupt in 2001.",
+    "idea_tags": ["grocery delivery", "e-commerce", "logistics", "dot-com"],
+    "blockers": [
+      {"kind": "cost", "detail": "Huge upfront spending on warehouses and delivery fleets before demand existed.", "quote": null},
+      {"kind": "demand", "detail": "Too few households ordered groceries online at the time.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Webvan",
+    "source_title": "Webvan - Wikipedia"
+  },
+  {
+    "name": "HomeGrocer",
+    "year": 1997,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Seattle online grocer that merged into Webvan in 2000 and disappeared with it.",
+    "idea_tags": ["grocery delivery", "e-commerce", "logistics", "dot-com"],
+    "blockers": [
+      {"kind": "cost", "detail": "Delivery economics did not work at dot-com era order volumes.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/HomeGrocer",
+    "source_title": "HomeGrocer - Wikipedia"
+  },
+  {
+    "name": "Kozmo.com",
+    "year": 1998,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "New York company promising free one-hour delivery of small goods; shut down in 2001.",
+    "idea_tags": ["quick commerce", "delivery", "e-commerce", "dot-com"],
+    "blockers": [
+      {"kind": "cost", "detail": "Free one-hour delivery of small orders lost money on each order.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Kozmo.com",
+    "source_title": "Kozmo.com - Wikipedia"
+  },
+  {
+    "name": "Instacart",
+    "year": 2012,
+    "type": "startup",
+    "outcome": "succeeded",
+    "summary": "Grocery delivery marketplace using gig shoppers and existing stores instead of its own warehouses; went public in 2023.",
+    "idea_tags": ["grocery delivery", "e-commerce", "gig economy", "logistics"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/Instacart",
+    "source_title": "Instacart - Wikipedia"
+  },
+  {
+    "name": "Pets.com",
+    "year": 1998,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Online pet supply retailer famous for its sock puppet ads; liquidated in 2000.",
+    "idea_tags": ["pet supplies", "e-commerce", "dot-com"],
+    "blockers": [
+      {"kind": "cost", "detail": "Shipping heavy, low-margin goods cost more than customers paid.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Pets.com",
+    "source_title": "Pets.com - Wikipedia"
+  },
+  {
+    "name": "Chewy",
+    "year": 2011,
+    "type": "startup",
+    "outcome": "succeeded",
+    "summary": "Online pet supply retailer built around repeat auto-ship orders; went public in 2019.",
+    "idea_tags": ["pet supplies", "e-commerce", "subscriptions"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/Chewy_(company)",
+    "source_title": "Chewy (company) - Wikipedia"
+  },
+  {
+    "name": "SixDegrees.com",
+    "year": 1997,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Early social networking site with profiles and friend lists; closed in 2001.",
+    "idea_tags": ["social network", "consumer internet"],
+    "blockers": [
+      {"kind": "demand", "detail": "Too few people were online to make a friend network useful.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/SixDegrees.com",
+    "source_title": "SixDegrees.com - Wikipedia"
+  },
+  {
+    "name": "Friendster",
+    "year": 2002,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Social networking site that grew fast and then lost users to MySpace and Facebook; it shut down in 2015.",
+    "idea_tags": ["social network", "consumer internet"],
+    "blockers": [
+      {"kind": "tech", "detail": "Site slowdowns as it scaled drove users away.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Friendster",
+    "source_title": "Friendster - Wikipedia"
+  },
+  {
+    "name": "Facebook",
+    "year": 2004,
+    "type": "startup",
+    "outcome": "succeeded",
+    "summary": "Social network that started at universities and became the largest social network in the world.",
+    "idea_tags": ["social network", "consumer internet"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/Facebook",
+    "source_title": "Facebook - Wikipedia"
+  },
+  {
+    "name": "Google+",
+    "year": 2011,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Google's social network; the consumer version shut down in 2019 after low engagement and a data exposure bug.",
+    "idea_tags": ["social network", "consumer internet"],
+    "blockers": [
+      {"kind": "demand", "detail": "Low user engagement despite many sign-ups.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Google%2B",
+    "source_title": "Google+ - Wikipedia"
+  },
+  {
+    "name": "Microsoft SPOT watches",
+    "year": 2004,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Smart Personal Objects Technology watches received news and weather over FM radio data; the service ended in 2012.",
+    "idea_tags": ["smartwatch", "wearables", "connected devices"],
+    "blockers": [
+      {"kind": "cost", "detail": "Required a paid data subscription on top of the device price.", "quote": null},
+      {"kind": "battery", "detail": "Needed frequent charging.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Smart_Personal_Objects_Technology",
+    "source_title": "Smart Personal Objects Technology - Wikipedia"
+  },
+  {
+    "name": "Pebble",
+    "year": 2012,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Crowdfunded e-paper smartwatch maker; sold its assets to Fitbit and shut down in 2016.",
+    "idea_tags": ["smartwatch", "wearables", "crowdfunding"],
+    "blockers": [
+      {"kind": "distribution", "detail": "Squeezed by Apple and other large companies entering smartwatches.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Pebble_(watch)",
+    "source_title": "Pebble (watch) - Wikipedia"
+  },
+  {
+    "name": "Jawbone",
+    "year": 2011,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Consumer electronics company whose UP fitness trackers had hardware problems; it went into liquidation in 2017.",
+    "idea_tags": ["fitness tracker", "wearables"],
+    "blockers": [
+      {"kind": "tech", "detail": "Reliability problems with early UP bands.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Jawbone_(company)",
+    "source_title": "Jawbone (company) - Wikipedia"
+  },
+  {
+    "name": "Apple Watch",
+    "year": 2015,
+    "type": "product",
+    "outcome": "succeeded",
+    "summary": "Apple's smartwatch, which became the best-selling smartwatch line with a focus on health and fitness.",
+    "idea_tags": ["smartwatch", "wearables", "health"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/Apple_Watch",
+    "source_title": "Apple Watch - Wikipedia"
+  },
+  {
+    "name": "Microsoft Bob",
+    "year": 1995,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Cartoon-house user interface for Windows with animated helper characters; withdrawn soon after launch.",
+    "idea_tags": ["ai assistant", "user interface", "personal computing"],
+    "blockers": [
+      {"kind": "compute", "detail": "Needed more powerful PCs than most buyers had.", "quote": null},
+      {"kind": "demand", "detail": "Users found the interface patronising.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Microsoft_Bob",
+    "source_title": "Microsoft Bob - Wikipedia"
+  },
+  {
+    "name": "Office Assistant (Clippy)",
+    "year": 1997,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Animated help assistant in Microsoft Office that guessed what users were doing; removed from Office by 2007.",
+    "idea_tags": ["ai assistant", "user interface", "productivity"],
+    "blockers": [
+      {"kind": "tech", "detail": "Rule-based guesses about user intent were often wrong and intrusive.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Office_Assistant",
+    "source_title": "Office Assistant - Wikipedia"
+  },
+  {
+    "name": "Facebook M",
+    "year": 2015,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Text assistant inside Messenger that combined AI with human operators; shut down in 2018.",
+    "idea_tags": ["ai assistant", "chatbot", "messaging"],
+    "blockers": [
+      {"kind": "tech", "detail": "AI could not handle most requests, so humans did much of the work.", "quote": null},
+      {"kind": "cost", "detail": "Human-in-the-loop answers could not scale cheaply to all users.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/M_(virtual_assistant)",
+    "source_title": "M (virtual assistant) - Wikipedia"
+  },
+  {
+    "name": "Cortana",
+    "year": 2014,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Microsoft's voice assistant for Windows Phone and Windows; the standalone Windows app was retired in 2023.",
+    "idea_tags": ["voice assistant", "ai assistant", "speech recognition"],
+    "blockers": [
+      {"kind": "distribution", "detail": "Lost its mobile platform when Windows Phone ended.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Cortana_(virtual_assistant)",
+    "source_title": "Cortana (virtual assistant) - Wikipedia"
+  },
+  {
+    "name": "Amazon Echo",
+    "year": 2014,
+    "type": "product",
+    "outcome": "succeeded",
+    "summary": "Smart speaker with the Alexa voice assistant that created the mass smart-speaker category.",
+    "idea_tags": ["voice assistant", "smart speaker", "home automation", "speech recognition"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/Amazon_Echo",
+    "source_title": "Amazon Echo - Wikipedia"
+  },
+  {
+    "name": "Jibo",
+    "year": 2017,
+    "type": "product",
+    "outcome": "failed",
+    "summary": "Crowdfunded social home robot from an MIT-linked startup; the company wound down and its servers later went offline.",
+    "idea_tags": ["social robot", "home automation", "voice assistant", "consumer robotics"],
+    "blockers": [
+      {"kind": "cost", "detail": "Priced well above smart speakers that did more.", "quote": null},
+      {"kind": "demand", "detail": "Limited useful skills compared with Alexa and Google Assistant.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Jibo",
+    "source_title": "Jibo - Wikipedia"
+  },
+  {
+    "name": "Nest Learning Thermostat",
+    "year": 2011,
+    "type": "product",
+    "outcome": "succeeded",
+    "summary": "Wi-Fi thermostat that learned schedules; Google bought Nest Labs in 2014.",
+    "idea_tags": ["home automation", "smart home", "energy efficiency"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/Nest_Learning_Thermostat",
+    "source_title": "Nest Learning Thermostat - Wikipedia"
+  },
+  {
+    "name": "ChatGPT",
+    "year": 2022,
+    "type": "product",
+    "outcome": "succeeded",
+    "summary": "OpenAI's chatbot built on large language models; one of the fastest-growing consumer apps ever.",
+    "idea_tags": ["ai assistant", "chatbot", "large language models"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/ChatGPT",
+    "source_title": "ChatGPT - Wikipedia"
+  },
+  {
+    "name": "Humane Ai Pin",
+    "year": 2024,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Screenless wearable AI assistant with a laser projector; reviews were harsh and HP bought the company's assets in 2025, ending the device's service.",
+    "idea_tags": ["ai assistant", "wearables", "voice assistant", "large language models"],
+    "blockers": [
+      {"kind": "battery", "detail": "Short battery life and overheating.", "quote": null},
+      {"kind": "compute", "detail": "Cloud round-trips made answers slow.", "quote": null},
+      {"kind": "cost", "detail": "Device price plus a monthly subscription.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Humane_Ai_Pin",
+    "source_title": "Humane Ai Pin - Wikipedia"
+  },
+  {
+    "name": "Lily Robotics",
+    "year": 2013,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Startup that took large pre-orders for a throwable follow-me camera drone, then shut down in 2017 without shipping and refunded buyers.",
+    "idea_tags": ["drones", "consumer robotics", "cameras"],
+    "blockers": [
+      {"kind": "cost", "detail": "Could not raise enough money to start manufacturing.", "quote": null},
+      {"kind": "tech", "detail": "Autonomous follow-me flight was hard to deliver in a small device.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Lily_Robotics",
+    "source_title": "Lily Robotics - Wikipedia"
+  },
+  {
+    "name": "DJI Phantom",
+    "year": 2013,
+    "type": "product",
+    "outcome": "succeeded",
+    "summary": "Ready-to-fly quadcopter camera drone line that made consumer drones mainstream.",
+    "idea_tags": ["drones", "cameras", "consumer robotics"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/DJI_Phantom",
+    "source_title": "DJI Phantom - Wikipedia"
+  },
+  {
+    "name": "Samsung Galaxy Fold",
+    "year": 2019,
+    "type": "product",
+    "outcome": "unknown",
+    "summary": "Samsung's first foldable-screen phone; launch was delayed after review units' screens broke. The line continues under the Galaxy Z Fold name.",
+    "idea_tags": ["foldable phone", "smartphone", "flexible display"],
+    "blockers": [
+      {"kind": "tech", "detail": "Early folding screens were fragile; review units failed.", "quote": null},
+      {"kind": "cost", "detail": "Launch price near $2,000.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Fold",
+    "source_title": "Samsung Galaxy Fold - Wikipedia"
+  },
+  {
+    "name": "Iridium satellite phone network",
+    "year": 1998,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Original Iridium company launched a global satellite phone service in 1998 and filed for bankruptcy in 1999; a new company later bought the satellites.",
+    "idea_tags": ["satellite communications", "satellite phone", "telecommunications"],
+    "blockers": [
+      {"kind": "cost", "detail": "Expensive handsets and per-minute charges.", "quote": null},
+      {"kind": "demand", "detail": "Cheaper cellular networks spread faster than expected.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Iridium_satellite_constellation",
+    "source_title": "Iridium satellite constellation - Wikipedia"
+  },
+  {
+    "name": "Teledesic",
+    "year": 1990,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Planned low-Earth-orbit satellite internet constellation backed by well-known investors; work was suspended in 2002.",
+    "idea_tags": ["satellite internet", "satellite communications", "broadband"],
+    "blockers": [
+      {"kind": "cost", "detail": "Launching hundreds of satellites was too expensive at the time.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Teledesic",
+    "source_title": "Teledesic - Wikipedia"
+  },
+  {
+    "name": "Starlink",
+    "year": 2019,
+    "type": "product",
+    "outcome": "succeeded",
+    "summary": "SpaceX low-Earth-orbit satellite internet service with millions of subscribers, made possible by cheaper reusable launches.",
+    "idea_tags": ["satellite internet", "satellite communications", "broadband"],
+    "blockers": [],
+    "source_url": "https://en.wikipedia.org/wiki/Starlink",
+    "source_title": "Starlink - Wikipedia"
+  },
+  {
+    "name": "Segway PT",
+    "year": 2001,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Self-balancing personal transporter launched with great hype; production ended in 2020.",
+    "idea_tags": ["personal transport", "micromobility", "electric vehicles"],
+    "blockers": [
+      {"kind": "cost", "detail": "Priced around several thousand dollars.", "quote": null},
+      {"kind": "law", "detail": "Unclear and restrictive rules on sidewalk and road use.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Segway",
+    "source_title": "Segway - Wikipedia"
+  },
+  {
+    "name": "Concorde",
+    "year": 1976,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Anglo-French supersonic airliner in passenger service from 1976 until retirement in 2003.",
+    "idea_tags": ["supersonic travel", "aviation"],
+    "blockers": [
+      {"kind": "cost", "detail": "High operating and fuel costs, with very expensive tickets.", "quote": null},
+      {"kind": "law", "detail": "Sonic boom restrictions limited supersonic flight over land.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Concorde",
+    "source_title": "Concorde - Wikipedia"
+  },
+  {
+    "name": "Kinect",
+    "year": 2010,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Depth-sensing motion controller for Xbox that sold quickly at launch; Microsoft stopped manufacturing it in 2017.",
+    "idea_tags": ["motion sensing", "gaming", "depth camera", "computer vision"],
+    "blockers": [
+      {"kind": "demand", "detail": "Few games used it well and players drifted back to controllers.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Kinect",
+    "source_title": "Kinect - Wikipedia"
+  },
+  {
+    "name": "Juicero",
+    "year": 2016,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Wi-Fi juice press that used proprietary packs; shut down in 2017 after reports showed the packs could be squeezed by hand.",
+    "idea_tags": ["connected devices", "kitchen appliances", "subscriptions"],
+    "blockers": [
+      {"kind": "cost", "detail": "Very expensive machine that added little over squeezing by hand.", "quote": null},
+      {"kind": "demand", "detail": "Customers saw little reason to pay for the press.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Juicero",
+    "source_title": "Juicero - Wikipedia"
+  },
+  {
+    "name": "Theranos",
+    "year": 2003,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Blood-testing startup claiming many tests from a finger-prick sample; its technology did not work as claimed and the company dissolved in 2018 amid fraud charges.",
+    "idea_tags": ["medical diagnostics", "blood testing", "health"],
+    "blockers": [
+      {"kind": "tech", "detail": "Its devices could not run reliable tests on tiny blood samples.", "quote": null},
+      {"kind": "law", "detail": "Regulatory sanctions and fraud prosecutions.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Theranos",
+    "source_title": "Theranos - Wikipedia"
+  },
+  {
+    "name": "Quibi",
+    "year": 2020,
+    "type": "startup",
+    "outcome": "failed",
+    "summary": "Mobile-only short-form premium video service; it shut down about six months after launch.",
+    "idea_tags": ["video streaming", "mobile video", "media"],
+    "blockers": [
+      {"kind": "demand", "detail": "Viewers would not pay for short shows while free short video was everywhere.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Quibi",
+    "source_title": "Quibi - Wikipedia"
+  },
+  {
+    "name": "Fire Phone",
+    "year": 2014,
+    "type": "product",
+    "outcome": "discontinued",
+    "summary": "Amazon's smartphone with a head-tracking 3D effect; discontinued about a year after launch.",
+    "idea_tags": ["smartphone", "3d display", "mobile computing"],
+    "blockers": [
+      {"kind": "demand", "detail": "Headline features did not give buyers a reason to switch.", "quote": null}
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Fire_Phone",
+    "source_title": "Fire Phone - Wikipedia"
+  }
+]
