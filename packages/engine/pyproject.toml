@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "too-early-engine"
+version = "0.1.0"
+description = "Shared AI engine: hybrid RAG, multi-model router, agent DAG, citation enforcement."
+requires-python = ">=3.12"
+dependencies = [
+  "pydantic>=2.7,<3",
+  "httpx>=0.27,<1",
+  "SQLAlchemy>=2.0,<3",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1", "pgvector>=0.3"]
+redis = ["redis>=5"]
+
+[tool.setuptools.packages.find]
+include = ["too_early_engine*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
