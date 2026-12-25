@@ -9,6 +9,7 @@ from typing import Protocol
 
 import httpx
 
+from .config import Settings
 from .text import tokenize
 
 
@@ -95,3 +96,21 @@ class ProviderEmbedder:
             return vectors
         except (httpx.HTTPError, KeyError, ValueError, TypeError):
             return self._fallback.embed(texts)
+
+
+def make_embedder(settings: Settings) -> Embedder:
+    """Provider embeddings only when fully configured and not in forced demo mode.
+
+    Needs EMBEDDING_BASE_URL, EMBEDDING_MODEL and EMBEDDING_DIM (no defaults are
+    guessed); otherwise the deterministic offline HashEmbedder is used.
+    """
+    if settings.force_demo or not (
+        settings.embedding_base_url and settings.embedding_model and settings.embedding_dim > 0
+    ):
+        return HashEmbedder()
+    return ProviderEmbedder(
+        base_url=settings.embedding_base_url,
+        model=settings.embedding_model,
+        api_key=settings.embedding_api_key,
+        dim=settings.embedding_dim,
+    )

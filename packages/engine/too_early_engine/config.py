@@ -61,6 +61,10 @@ class Settings:
     seed_dir: Path | None = None
     evals_dir: Path | None = None
     price_table_json: str | None = None
+    embedding_base_url: str | None = None
+    embedding_model: str | None = None
+    embedding_api_key: str | None = None
+    embedding_dim: int = 0
     api_keys: tuple[str, ...] = ()
     require_api_key: bool = False
     cors_origins: tuple[str, ...] = ("http://localhost:3000",)
@@ -93,6 +97,10 @@ class Settings:
             seed_dir=Path(seed) if seed else None,
             evals_dir=Path(evals) if evals else None,
             price_table_json=_clean(e.get("PRICE_TABLE_JSON")),
+            embedding_base_url=_clean(e.get("EMBEDDING_BASE_URL")),
+            embedding_model=_clean(e.get("EMBEDDING_MODEL")),
+            embedding_api_key=_clean(e.get("EMBEDDING_API_KEY")),
+            embedding_dim=_int(e.get("EMBEDDING_DIM"), 0),
             api_keys=_csv(e.get("API_KEYS")),
             require_api_key=_flag(e.get("REQUIRE_API_KEY")),
             cors_origins=_csv(e.get("CORS_ORIGINS")) or ("http://localhost:3000",),

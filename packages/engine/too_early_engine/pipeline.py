@@ -14,6 +14,7 @@ from .agents.scout import scout
 from .cache import KV
 from .config import Settings
 from .corpus import Corpus, load_corpus
+from .embeddings import make_embedder
 from .ledger import EvidenceCache
 from .meter import RunMeter
 from .models import AnalysisResult, AnalyzeRequest, FounderBrief, TrendMetric, Verdict
@@ -61,7 +62,7 @@ class Engine:
         self.settings = settings or Settings.from_env()
         self.corpus = corpus or load_corpus(self.settings.seed_dir)
         self.router = router or ModelRouter.from_settings(self.settings, kv=kv)
-        self.retriever = HybridRetriever(corpus_documents(self.corpus))
+        self.retriever = HybridRetriever(corpus_documents(self.corpus), make_embedder(self.settings))
         self.evidence_cache = EvidenceCache()
         self.dag = build_dag()
 
