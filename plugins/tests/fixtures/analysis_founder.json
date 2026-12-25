@@ -1,0 +1,49 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "status": "complete",
+  "demo": true,
+  "idea": "SYNTHETIC TEST FIXTURE: solar backpack charger",
+  "mode": "founder",
+  "verdict": {
+    "label": "almost",
+    "confidence": 0.62,
+    "summary": "Fixture summary: one blocker cleared, one close.",
+    "counterargument": "Fixture counterargument: demand never proven."
+  },
+  "attempts": [
+    {"name": "Fixture Attempt B", "year": 2015, "type": "startup", "outcome": "failed",
+     "summary": "Fixture.", "source_url": "https://example.com/attempt-b", "source_title": "Attempt B post-mortem"},
+    {"name": "Fixture Attempt A", "year": 2009, "type": "patent", "outcome": "discontinued",
+     "summary": "Fixture.", "source_url": "https://example.com/attempt-a", "source_title": "Attempt A record"},
+    {"name": "Unsourced Attempt", "year": 2012, "type": "product", "outcome": "failed",
+     "summary": "Must be dropped.", "source_url": null, "source_title": null}
+  ],
+  "blockers": [
+    {"kind": "cost", "detail": "Panels too expensive.", "quote": "panels | cost too much",
+     "attempt_name": "Fixture Attempt A", "status": "cleared",
+     "evidence": {"metric": "panel cost", "value": "fixture value", "as_of": "2026-01-01",
+                  "source_url": "https://example.com/metric-cost"}},
+    {"kind": "demand", "detail": "Unclear buyers.", "quote": null,
+     "attempt_name": "Fixture Attempt B", "status": "unknown", "evidence": null}
+  ],
+  "wake_conditions": [
+    {"metric": "panel efficiency", "threshold": "fixture threshold", "current": "fixture current",
+     "status": "near", "source_url": "https://example.com/metric-eff"}
+  ],
+  "competitors": [
+    {"name": "Fixture Rival", "status": "live", "weakness": "Heavy.", "source_url": "https://example.com/rival"},
+    {"name": "Unsourced Rival", "status": "dead", "weakness": "Must be dropped.", "source_url": ""}
+  ],
+  "founder_brief": {
+    "matched_ideas": ["Fixture match one"],
+    "improvements": ["Lighter frame, tied to rival weakness", "Second", "Third", "Fourth is cut"],
+    "twist": "Fixture twist from the cleared cost blocker.",
+    "first_experiment": {"test": "Fixture landing page", "audience": "Fixture hikers",
+                         "kill_criterion": "Under fixture threshold signups"}
+  },
+  "cost_panel": {
+    "models": [{"name": "demo-extractive", "tier": "small", "tokens_in": 0, "tokens_out": 0, "cost_usd": 0.0}],
+    "total_cost_usd": 0.0, "saved_usd": 0.0, "cache_hits": 0, "latency_ms": 12
+  },
+  "trace": [{"step": "historian", "status": "ok", "detail": "fixture", "tokens": 0, "cost_usd": 0.0, "latency_ms": 3}]
+}
