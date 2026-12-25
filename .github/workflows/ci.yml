@@ -72,3 +72,42 @@ jobs:
           else
             npm ci && npm run typecheck && npm test && npm run build
           fi
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: services/api/requirements*.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install API, web and Playwright
+        run: |
+          pip install -r services/api/requirements-dev.txt playwright
+          npm ci --prefix apps/web
+      - name: Cache Playwright browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-v1
+      - name: Install browser
+        run: |
+          playwright install --with-deps chromium-headless-shell
+      - name: Browser e2e smoke (demo mode, real API + web build)
+        run: python scripts/smoke_e2e.py --shots "$RUNNER_TEMP/e2e-shots"
+      - name: Upload screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-screenshots
+          path: |
+            ${{ runner.temp }}/e2e-shots
+            /tmp/smoke-failure.png
+          if-no-files-found: ignore
