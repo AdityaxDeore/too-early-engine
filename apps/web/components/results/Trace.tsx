@@ -1,18 +1,8 @@
 import type { CSSProperties } from "react";
 import { formatInt, formatMs, titleCase } from "@/lib/format";
+import { STEP_ROLE, traceOrder } from "@/lib/trace";
 import type { AnalysisMode, TraceStep } from "@/lib/types";
 import styles from "./Trace.module.css";
-
-const AGENTS = ["historian", "coroner", "scout", "critic", "judge"] as const;
-
-const ROLE: Record<string, string> = {
-  historian: "finds earlier attempts",
-  coroner: "names what killed them",
-  scout: "dates each blocker today",
-  critic: "argues the other side",
-  judge: "weighs it and decides",
-  founder: "turns it into a brief",
-};
 
 interface Props {
   steps: readonly TraceStep[];
@@ -25,10 +15,8 @@ interface Props {
  * and the next one waits; once complete, every step shows what it cost.
  */
 export function Trace({ steps, mode, running = false }: Props) {
-  const expected: string[] = [...AGENTS, ...(mode === "founder" ? ["founder"] : [])];
   const seen = new Set(steps.map((s) => s.step));
-  const extra = steps.filter((s) => !expected.includes(s.step)).map((s) => s.step);
-  const order = [...expected, ...extra];
+  const order = traceOrder(steps, mode);
   const nextPending = running ? order.find((name) => !seen.has(name)) : undefined;
 
   return (
@@ -42,7 +30,7 @@ export function Trace({ steps, mode, running = false }: Props) {
             <span className={styles.node} aria-hidden="true" />
             <div className={styles.body}>
               <p className={styles.name}>
-                {titleCase(name)} <span className={styles.role}>{ROLE[name] ?? ""}</span>
+                {titleCase(name)} <span className={styles.role}>{STEP_ROLE[name] ?? ""}</span>
               </p>
               {step ? (
                 <p className={styles.detail}>{step.detail}</p>

@@ -3,6 +3,7 @@ import { attemptStatus, groupBlockers, matchSeed, yearDomain } from "./derive";
 import { formatDate, formatMs, formatPercent, formatUsd, hostOf, safeHref } from "./format";
 import { toMarkdown } from "./markdown";
 import { getSample } from "./sample";
+import { traceOrder } from "./trace";
 import { SEED_RECORD } from "./seedRecord";
 import { createSseParser } from "./sse";
 import { decadesBetween, layoutTimeline } from "./timeline";
@@ -138,5 +139,27 @@ describe("markdown brief", () => {
   });
   it("omits the founder section in verdict mode", () => {
     expect(toMarkdown(getSample("verdict"), "live")).not.toContain("## Founder brief");
+  });
+});
+
+describe("trace order", () => {
+  const step = (name: string, status: "ok" | "skipped" = "ok", detail = "done") => ({
+    step: name, status, detail, tokens: 0, cost_usd: 0, latency_ms: 0,
+  });
+  it("follows the engine DAG and hides steps the run never needed", () => {
+    const steps = [
+      step("matchmaker", "skipped", "skipped: condition not met"),
+      step("retrieve"), step("historian"), step("coroner"), step("scout"), step("critic"), step("judge"),
+    ];
+    expect(traceOrder(steps, "verdict")).toEqual(["retrieve", "historian", "coroner", "scout", "critic", "judge"]);
+  });
+  it("keeps founder agents in founder mode and a step that skipped for a real reason", () => {
+    const order = traceOrder([step("innovator", "skipped", "no recorded weaknesses to improve on")], "founder");
+    expect(order[0]).toBe("matchmaker");
+    expect(order).toContain("innovator");
+    expect(order).toContain("experiment_coach");
+  });
+  it("puts unknown steps from a newer engine last", () => {
+    expect(traceOrder([step("judge"), step("verifier")], "verdict").at(-1)).toBe("verifier");
   });
 });
