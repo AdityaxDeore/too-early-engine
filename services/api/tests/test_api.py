@@ -194,3 +194,23 @@ def test_provider_outage_gives_partial_result_not_error(settings: Settings) -> N
         body = res.json()
         assert body["status"] == "partial" and body["demo"] is False and body["attempts"]
         assert c.get("/health").json()["demo"] is False
+
+
+def test_evals_summary_prefers_ablation_and_adds_engine_temporal(client: TestClient, settings: Settings) -> None:
+    reports = settings.evals_dir / "reports"  # type: ignore[operator]
+    reports.mkdir(parents=True)
+    (reports / "engine_temporal.json").write_text(json.dumps({"summary": {"accuracy": 0.0}}))
+    assert client.get("/v1/evals/summary").json() == {"status": "not_run"}  # temporal alone is not the ablation
+    (reports / "ablation.json").write_text(json.dumps({"rows": []}))
+    body = client.get("/v1/evals/summary").json()
+    assert body["source"] == "reports/ablation.json" and body["report"] == {"rows": []}
+    assert body["engine_temporal"] == {"summary": {"accuracy": 0.0}}
+
+
+def test_api_image_ships_the_seed_corpus() -> None:
+    """No Docker in CI's python job: guard statically that the image carries data/seed."""
+    root = Path(__file__).resolve().parents[3]
+    dockerfile = (root / "infra" / "api.Dockerfile").read_text()
+    ignore = (root / "infra" / "api.Dockerfile.dockerignore").read_text()
+    assert "COPY data/seed data/seed" in dockerfile and "SEED_DIR=/app/data/seed" in dockerfile
+    assert "!data/seed/*.json" in ignore
