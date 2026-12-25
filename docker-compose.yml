@@ -1,0 +1,80 @@
+# Production-like stack: PostgreSQL + pgvector, Redis, API (+ optional web).
+#   cp .env.example .env   # set POSTGRES_PASSWORD; provider keys optional
+#   docker compose up --build            # api on :8000
+#   docker compose --profile web up      # also starts apps/web on :3000
+# Demo mode (no provider keys) works here too; zero-dependency local runs need no Docker.
+name: too-early-engine
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: tee
+      POSTGRES_DB: too_early
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tee -d too_early"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/api.Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://tee:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/too_early
+      REDIS_URL: redis://redis:6379/0
+      SEED_DIR: /app/data/seed
+      EVALS_DIR: /app/evals
+    volumes:
+      - ./data:/app/data:ro
+      - ./evals:/app/evals:ro
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  web:
+    profiles: ["web"]
+    image: node:22-alpine
+    working_dir: /app
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    volumes:
+      - ./apps/web:/app
+    command: >
+      sh -c "if [ -f pnpm-lock.yaml ]; then corepack enable && pnpm install --frozen-lockfile && pnpm build && pnpm start;
+             else npm ci && npm run build && npm start; fi"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

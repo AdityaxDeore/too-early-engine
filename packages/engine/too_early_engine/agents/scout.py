@@ -82,6 +82,7 @@ def evaluate(entry: LedgerEntry, attempt: SeedAttempt | None, ctx: RunContext) -
         entry.rule = "no dated metric in registry for this blocker"
         return False
     cached = ctx.evidence_cache.get(ctx.corpus.fingerprint, metric.metric, entry.attempt_year)
+    evidence: Evidence | None
     if cached is None:
         status, rule = assess(metric, entry.attempt_year)
         evidence = Evidence(
