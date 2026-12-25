@@ -35,7 +35,11 @@ export function toMarkdown(result: AnalysisResult, source: ResultSource): string
         const e = b.evidence;
         out.push(`- **${b.kind}** (${b.attempt_name}): ${b.detail}`);
         if (b.quote) out.push(`  > ${b.quote}`);
-        out.push(`  Evidence: ${e.metric}, ${e.value}, as of ${formatDate(e.as_of)}. [source](${e.source_url})`);
+        out.push(
+          e
+            ? `  Evidence: ${e.metric}, ${e.value}, as of ${formatDate(e.as_of)}. [source](${e.source_url})`
+            : "  Evidence: no dated metric on record yet.",
+        );
       }
       out.push("");
     }

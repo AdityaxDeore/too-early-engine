@@ -1,0 +1,544 @@
+{
+  "verdict": {
+    "run_id": "sample-smart-glasses",
+    "status": "complete",
+    "demo": true,
+    "idea": "smart glasses for navigation",
+    "mode": "verdict",
+    "verdict": {
+      "label": "too_early",
+      "confidence": 0.56,
+      "summary": "Found 5 earlier attempts: Google Glass (2013), Microsoft HoloLens (2016), Magic Leap One (2018), Ray-Ban Meta smart glasses (2023) and 1 more. Of 7 recorded blockers, 0 cleared, 1 almost, 2 still blocked, 4 unknown.",
+      "counterargument": "Google Glass was stopped by cost: Explorer Edition price of about $1,500 kept it out of mainstream reach. The latest registry figure (Starting price of display smart glasses with walking directions (Meta Ray-Ban Display): 799 USD, 2025-09-17) still marks this blocker as unresolved."
+    },
+    "attempts": [
+      {
+        "name": "Google Glass",
+        "year": 2013,
+        "type": "product",
+        "outcome": "discontinued",
+        "summary": "Head-mounted display with camera sold to 'Explorers' for about $1,500. Consumer sales stopped in 2015; an enterprise edition continued until Google ended it in 2023.",
+        "source_url": "https://en.wikipedia.org/wiki/Google_Glass",
+        "source_title": "Google Glass - Wikipedia"
+      },
+      {
+        "name": "Microsoft HoloLens",
+        "year": 2016,
+        "type": "product",
+        "outcome": "discontinued",
+        "summary": "Untethered mixed-reality headset aimed at developers and enterprise. Microsoft ended HoloLens 2 production in 2024.",
+        "source_url": "https://en.wikipedia.org/wiki/Microsoft_HoloLens",
+        "source_title": "Microsoft HoloLens - Wikipedia"
+      },
+      {
+        "name": "Magic Leap One",
+        "year": 2018,
+        "type": "product",
+        "outcome": "discontinued",
+        "summary": "Heavily funded consumer AR headset that sold far below expectations; the company later refocused on enterprise customers.",
+        "source_url": "https://en.wikipedia.org/wiki/Magic_Leap",
+        "source_title": "Magic Leap - Wikipedia"
+      },
+      {
+        "name": "Ray-Ban Meta smart glasses",
+        "year": 2023,
+        "type": "product",
+        "outcome": "unknown",
+        "summary": "Camera and audio glasses made with Ray-Ban, announced 27 September 2023 at a starting price of $299. Still on sale, so the outcome is not settled.",
+        "source_url": "https://about.fb.com/news/2023/09/new-ray-ban-meta-smart-glasses/",
+        "source_title": "Meta Newsroom — Introducing the new Ray-Ban | Meta smart glasses"
+      },
+      {
+        "name": "Meta Ray-Ban Display",
+        "year": 2025,
+        "type": "product",
+        "outcome": "unknown",
+        "summary": "Glasses with a built-in display and a wrist controller, announced in September 2025 at $799; walking directions launched in beta for select cities. Too new for an outcome.",
+        "source_url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/",
+        "source_title": "Meta Newsroom — Meta Ray-Ban Display"
+      }
+    ],
+    "blockers": [
+      {
+        "kind": "cost",
+        "detail": "Explorer Edition price of about $1,500 kept it out of mainstream reach.",
+        "quote": null,
+        "attempt_name": "Google Glass",
+        "status": "still_blocked",
+        "evidence": {
+          "metric": "Starting price of display smart glasses with walking directions (Meta Ray-Ban Display)",
+          "value": "799 USD",
+          "as_of": "2025-09-17",
+          "source_url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/"
+        }
+      },
+      {
+        "kind": "demand",
+        "detail": "Privacy backlash over the always-on camera; some venues banned wearers.",
+        "quote": null,
+        "attempt_name": "Google Glass",
+        "status": "unknown",
+        "evidence": null
+      },
+      {
+        "kind": "battery",
+        "detail": "Short battery life under continuous use.",
+        "quote": null,
+        "attempt_name": "Google Glass",
+        "status": "unknown",
+        "evidence": null
+      },
+      {
+        "kind": "cost",
+        "detail": "Thousands of dollars per headset limited it to enterprise pilots.",
+        "quote": null,
+        "attempt_name": "Microsoft HoloLens",
+        "status": "almost",
+        "evidence": {
+          "metric": "Starting price of display smart glasses with walking directions (Meta Ray-Ban Display)",
+          "value": "799 USD",
+          "as_of": "2025-09-17",
+          "source_url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/"
+        }
+      },
+      {
+        "kind": "tech",
+        "detail": "Narrow holographic field of view and bulky form factor.",
+        "quote": null,
+        "attempt_name": "Microsoft HoloLens",
+        "status": "unknown",
+        "evidence": null
+      },
+      {
+        "kind": "cost",
+        "detail": "Launch price of about $2,300 for a developer-grade device.",
+        "quote": null,
+        "attempt_name": "Magic Leap One",
+        "status": "still_blocked",
+        "evidence": {
+          "metric": "Starting price of display smart glasses with walking directions (Meta Ray-Ban Display)",
+          "value": "799 USD",
+          "as_of": "2025-09-17",
+          "source_url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/"
+        }
+      },
+      {
+        "kind": "demand",
+        "detail": "Few compelling consumer applications at launch.",
+        "quote": null,
+        "attempt_name": "Magic Leap One",
+        "status": "unknown",
+        "evidence": null
+      }
+    ],
+    "wake_conditions": [
+      {
+        "metric": "Starting price of display smart glasses with walking directions (Meta Ray-Ban Display)",
+        "threshold": "<= 150 USD (10x below 1500 in 2013)",
+        "current": "799 USD (as of 2025-09-17)",
+        "status": "unmet",
+        "source_url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/"
+      }
+    ],
+    "competitors": [],
+    "founder_brief": null,
+    "cost_panel": {
+      "models": [
+        {
+          "name": "demo-extractive",
+          "tier": "small",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "name": "demo-extractive",
+          "tier": "critic",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        }
+      ],
+      "total_cost_usd": 0.0,
+      "saved_usd": 0.0,
+      "cache_hits": 0,
+      "latency_ms": 0
+    },
+    "trace": [
+      {
+        "step": "matchmaker",
+        "status": "skipped",
+        "detail": "skipped: condition not met",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "retrieve",
+        "status": "ok",
+        "detail": "hybrid BM25+vector RRF: 5 attempts matched; context 426/1800 tokens",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "historian",
+        "status": "ok",
+        "detail": "5 sourced attempts via demo; 0 unsourced/unknown dropped",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "coroner",
+        "status": "ok",
+        "detail": "7 blockers via demo; 0 verbatim quotes; 0 unsupported dropped",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "competitor_analyst",
+        "status": "skipped",
+        "detail": "skipped: condition not met",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "scout",
+        "status": "ok",
+        "detail": "deterministic: 3/7 blockers have dated evidence; 0 reused from ledger cache; 1 wake conditions",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "critic",
+        "status": "ok",
+        "detail": "triggered by confidence 0.56; via demo",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "innovator",
+        "status": "skipped",
+        "detail": "skipped: condition not met",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "judge",
+        "status": "ok",
+        "detail": "too_early (0.56) via demo",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "experiment_coach",
+        "status": "skipped",
+        "detail": "skipped: condition not met",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      }
+    ]
+  },
+  "founder": {
+    "run_id": "sample-smart-glasses-founder",
+    "status": "complete",
+    "demo": true,
+    "idea": "smart glasses for navigation",
+    "mode": "founder",
+    "verdict": {
+      "label": "too_early",
+      "confidence": 0.56,
+      "summary": "Found 5 earlier attempts: Google Glass (2013), Microsoft HoloLens (2016), Magic Leap One (2018), Ray-Ban Meta smart glasses (2023) and 1 more. Of 7 recorded blockers, 0 cleared, 1 almost, 2 still blocked, 4 unknown.",
+      "counterargument": "Google Glass was stopped by cost: Explorer Edition price of about $1,500 kept it out of mainstream reach. The latest registry figure (Starting price of display smart glasses with walking directions (Meta Ray-Ban Display): 799 USD, 2025-09-17) still marks this blocker as unresolved."
+    },
+    "attempts": [
+      {
+        "name": "Google Glass",
+        "year": 2013,
+        "type": "product",
+        "outcome": "discontinued",
+        "summary": "Head-mounted display with camera sold to 'Explorers' for about $1,500. Consumer sales stopped in 2015; an enterprise edition continued until Google ended it in 2023.",
+        "source_url": "https://en.wikipedia.org/wiki/Google_Glass",
+        "source_title": "Google Glass - Wikipedia"
+      },
+      {
+        "name": "Microsoft HoloLens",
+        "year": 2016,
+        "type": "product",
+        "outcome": "discontinued",
+        "summary": "Untethered mixed-reality headset aimed at developers and enterprise. Microsoft ended HoloLens 2 production in 2024.",
+        "source_url": "https://en.wikipedia.org/wiki/Microsoft_HoloLens",
+        "source_title": "Microsoft HoloLens - Wikipedia"
+      },
+      {
+        "name": "Magic Leap One",
+        "year": 2018,
+        "type": "product",
+        "outcome": "discontinued",
+        "summary": "Heavily funded consumer AR headset that sold far below expectations; the company later refocused on enterprise customers.",
+        "source_url": "https://en.wikipedia.org/wiki/Magic_Leap",
+        "source_title": "Magic Leap - Wikipedia"
+      },
+      {
+        "name": "Ray-Ban Meta smart glasses",
+        "year": 2023,
+        "type": "product",
+        "outcome": "unknown",
+        "summary": "Camera and audio glasses made with Ray-Ban, announced 27 September 2023 at a starting price of $299. Still on sale, so the outcome is not settled.",
+        "source_url": "https://about.fb.com/news/2023/09/new-ray-ban-meta-smart-glasses/",
+        "source_title": "Meta Newsroom — Introducing the new Ray-Ban | Meta smart glasses"
+      },
+      {
+        "name": "Meta Ray-Ban Display",
+        "year": 2025,
+        "type": "product",
+        "outcome": "unknown",
+        "summary": "Glasses with a built-in display and a wrist controller, announced in September 2025 at $799; walking directions launched in beta for select cities. Too new for an outcome.",
+        "source_url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/",
+        "source_title": "Meta Newsroom — Meta Ray-Ban Display"
+      }
+    ],
+    "blockers": [
+      {
+        "kind": "cost",
+        "detail": "Explorer Edition price of about $1,500 kept it out of mainstream reach.",
+        "quote": null,
+        "attempt_name": "Google Glass",
+        "status": "still_blocked",
+        "evidence": {
+          "metric": "Starting price of display smart glasses with walking directions (Meta Ray-Ban Display)",
+          "value": "799 USD",
+          "as_of": "2025-09-17",
+          "source_url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/"
+        }
+      },
+      {
+        "kind": "demand",
+        "detail": "Privacy backlash over the always-on camera; some venues banned wearers.",
+        "quote": null,
+        "attempt_name": "Google Glass",
+        "status": "unknown",
+        "evidence": null
+      },
+      {
+        "kind": "battery",
+        "detail": "Short battery life under continuous use.",
+        "quote": null,
+        "attempt_name": "Google Glass",
+        "status": "unknown",
+        "evidence": null
+      },
+      {
+        "kind": "cost",
+        "detail": "Thousands of dollars per headset limited it to enterprise pilots.",
+        "quote": null,
+        "attempt_name": "Microsoft HoloLens",
+        "status": "almost",
+        "evidence": {
+          "metric": "Starting price of display smart glasses with walking directions (Meta Ray-Ban Display)",
+          "value": "799 USD",
+          "as_of": "2025-09-17",
+          "source_url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/"
+        }
+      },
+      {
+        "kind": "tech",
+        "detail": "Narrow holographic field of view and bulky form factor.",
+        "quote": null,
+        "attempt_name": "Microsoft HoloLens",
+        "status": "unknown",
+        "evidence": null
+      },
+      {
+        "kind": "cost",
+        "detail": "Launch price of about $2,300 for a developer-grade device.",
+        "quote": null,
+        "attempt_name": "Magic Leap One",
+        "status": "still_blocked",
+        "evidence": {
+          "metric": "Starting price of display smart glasses with walking directions (Meta Ray-Ban Display)",
+          "value": "799 USD",
+          "as_of": "2025-09-17",
+          "source_url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/"
+        }
+      },
+      {
+        "kind": "demand",
+        "detail": "Few compelling consumer applications at launch.",
+        "quote": null,
+        "attempt_name": "Magic Leap One",
+        "status": "unknown",
+        "evidence": null
+      }
+    ],
+    "wake_conditions": [
+      {
+        "metric": "Starting price of display smart glasses with walking directions (Meta Ray-Ban Display)",
+        "threshold": "<= 150 USD (10x below 1500 in 2013)",
+        "current": "799 USD (as of 2025-09-17)",
+        "status": "unmet",
+        "source_url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Google Glass",
+        "status": "dead",
+        "weakness": "cost: Explorer Edition price of about $1,500 kept it out of mainstream reach.",
+        "source_url": "https://en.wikipedia.org/wiki/Google_Glass"
+      },
+      {
+        "name": "Microsoft HoloLens",
+        "status": "dead",
+        "weakness": "cost: Thousands of dollars per headset limited it to enterprise pilots.",
+        "source_url": "https://en.wikipedia.org/wiki/Microsoft_HoloLens"
+      },
+      {
+        "name": "Magic Leap One",
+        "status": "dead",
+        "weakness": "cost: Launch price of about $2,300 for a developer-grade device.",
+        "source_url": "https://en.wikipedia.org/wiki/Magic_Leap"
+      },
+      {
+        "name": "Ray-Ban Meta smart glasses",
+        "status": "close",
+        "weakness": "No weakness recorded in the sourced data.",
+        "source_url": "https://about.fb.com/news/2023/09/new-ray-ban-meta-smart-glasses/"
+      },
+      {
+        "name": "Meta Ray-Ban Display",
+        "status": "close",
+        "weakness": "No weakness recorded in the sourced data.",
+        "source_url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/"
+      }
+    ],
+    "founder_brief": {
+      "matched_ideas": [
+        "Microsoft HoloLens (2016): Untethered mixed-reality headset aimed at developers and enterprise. Microsoft ended HoloLens 2 production in 2024. Blocker 'cost' now almost (Starting price of display smart glasses with walking directions (Meta Ray-Ban Display): 799 USD, as of 2025-09-17; https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/)."
+      ],
+      "improvements": [
+        "Fix the cost problem that hit Microsoft HoloLens: Thousands of dollars per headset limited it to enterprise pilots. Status today: almost (Starting price of display smart glasses with walking directions (Meta Ray-Ban Display): 799 USD, as of 2025-09-17).",
+        "Fix the demand problem that hit Google Glass: Privacy backlash over the always-on camera; some venues banned wearers. Status today: unknown.",
+        "Fix the battery problem that hit Google Glass: Short battery life under continuous use. Status today: unknown."
+      ],
+      "twist": "Build on Starting price of display smart glasses with walking directions (Meta Ray-Ban Display) at 799 USD (as of 2025-09-17): the cost blocker that stopped Microsoft HoloLens is now almost.",
+      "first_experiment": {
+        "test": "Show a one-page offer for 'smart glasses for navigation', framed around the cost problem that stopped Microsoft HoloLens, and ask for a pre-order or waitlist signup.",
+        "audience": "20 people in Pune who match the target customer, reached directly (not friends or family).",
+        "kill_criterion": "Stop or rethink if fewer than 2 of the 20 sign up or pre-order after seeing the offer."
+      }
+    },
+    "cost_panel": {
+      "models": [
+        {
+          "name": "demo-extractive",
+          "tier": "small",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "name": "demo-extractive",
+          "tier": "critic",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        }
+      ],
+      "total_cost_usd": 0.0,
+      "saved_usd": 0.0,
+      "cache_hits": 0,
+      "latency_ms": 0
+    },
+    "trace": [
+      {
+        "step": "matchmaker",
+        "status": "ok",
+        "detail": "deterministic: 1 old ideas with a cleared/almost blocker matched to profile (of 1 eligible)",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "retrieve",
+        "status": "ok",
+        "detail": "hybrid BM25+vector RRF: 5 attempts matched; context 426/1800 tokens",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "historian",
+        "status": "ok",
+        "detail": "5 sourced attempts via demo; 0 unsourced/unknown dropped",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "coroner",
+        "status": "ok",
+        "detail": "7 blockers via demo; 0 verbatim quotes; 0 unsupported dropped",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "competitor_analyst",
+        "status": "ok",
+        "detail": "5 sourced competitors via demo; 0 ungrounded weaknesses replaced",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "scout",
+        "status": "ok",
+        "detail": "deterministic: 3/7 blockers have dated evidence; 3 reused from ledger cache; 1 wake conditions",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "critic",
+        "status": "ok",
+        "detail": "triggered by confidence 0.56; via demo",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "innovator",
+        "status": "ok",
+        "detail": "3 improvements via demo; twist from cost",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "judge",
+        "status": "ok",
+        "detail": "too_early (0.56) via demo",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "step": "experiment_coach",
+        "status": "ok",
+        "detail": "first experiment via demo",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0
+      }
+    ]
+  }
+}

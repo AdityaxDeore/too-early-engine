@@ -26,14 +26,18 @@ function BlockerItem({ blocker }: { blocker: Blocker }) {
       ) : (
         <p className={styles.noQuote}>No verbatim quote on record.</p>
       )}
-      <div className={styles.evidence}>
-        <p className={styles.metric}>{e.metric}</p>
-        <p className={styles.value}>{e.value}</p>
-        <p className={styles.asOf}>
-          <time dateTime={e.as_of}>as of {formatDate(e.as_of)}</time>
-          <SourceLink href={e.source_url} />
-        </p>
-      </div>
+      {e ? (
+        <div className={styles.evidence}>
+          <p className={styles.metric}>{e.metric}</p>
+          <p className={styles.value}>{e.value}</p>
+          <p className={styles.asOf}>
+            <time dateTime={e.as_of}>as of {formatDate(e.as_of)}</time>
+            <SourceLink href={e.source_url} />
+          </p>
+        </div>
+      ) : (
+        <p className={styles.noQuote}>No dated metric on record for this blocker yet.</p>
+      )}
     </li>
   );
 }

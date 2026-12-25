@@ -85,6 +85,8 @@ def extractive_summary(ctx: RunContext) -> str:
     if not ctx.attempts:
         return lead + "No sourced earlier attempts matched this idea in the corpus."
     names = ", ".join(f"{a.name} ({a.year})" if a.year else a.name for a in ctx.attempts[:4])
+    if len(ctx.attempts) > 4:
+        names += f" and {len(ctx.attempts) - 4} more"
     c = ctx.ledger.counts()
     return lead + (
         f"Found {len(ctx.attempts)} earlier attempt{'' if len(ctx.attempts) == 1 else 's'}: {names}. Of {len(ctx.ledger.entries)} recorded blockers, "

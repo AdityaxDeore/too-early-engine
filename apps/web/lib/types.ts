@@ -58,7 +58,8 @@ export interface Blocker {
   quote: string | null;
   attempt_name: string;
   status: BlockerStatus;
-  evidence: BlockerEvidence;
+  /** null when the registry has no dated metric that speaks to this blocker. */
+  evidence: BlockerEvidence | null;
 }
 
 export type WakeStatus = "met" | "near" | "unmet" | "unknown";
