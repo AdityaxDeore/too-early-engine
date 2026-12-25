@@ -1,48 +1,184 @@
 [
   {
+    "id": "display_smart_glasses_price",
+    "metric": "Starting price of display smart glasses with walking directions (Meta Ray-Ban Display)",
+    "value": 799,
+    "unit": "USD",
+    "as_of": "2025-09-17",
+    "source_url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/",
+    "source_title": "Meta Newsroom — Meta Ray-Ban Display",
+    "note": "Page: 'Starting at $799 USD, which includes both the glasses and Meta Neural Band'; pedestrian navigation launches in beta for select cities.",
+    "kinds": [
+      "cost"
+    ],
+    "keywords": [
+      "smart glasses"
+    ],
+    "detail_terms": [
+      "price",
+      "priced",
+      "dollars"
+    ],
+    "higher_is_better": false,
+    "history": [
+      {
+        "as_of": "2013-04-16",
+        "value": 1500,
+        "label": "Google Glass Explorer Edition",
+        "source_url": "https://en.wikipedia.org/wiki/Google_Glass"
+      },
+      {
+        "as_of": "2016-03-30",
+        "value": 3000,
+        "label": "Microsoft HoloLens Development Edition",
+        "source_url": "https://en.wikipedia.org/wiki/Microsoft_HoloLens"
+      },
+      {
+        "as_of": "2018-08-08",
+        "value": 2295,
+        "label": "Magic Leap One",
+        "source_url": "https://en.wikipedia.org/wiki/Magic_Leap"
+      }
+    ]
+  },
+  {
+    "id": "internet_share",
+    "metric": "Share of world population using the internet",
+    "value": 74,
+    "unit": "%",
+    "as_of": "2025-01-01",
+    "source_url": "https://en.wikipedia.org/wiki/Internet_access",
+    "source_title": "Internet access - Wikipedia",
+    "note": "Page: 'By 2025, about 6 billion people, or 74 percent of the world's population, were using the Internet'. Dated to the start of 2025 because the page gives the year only.",
+    "kinds": [
+      "demand",
+      "distribution"
+    ],
+    "keywords": [
+      "e-commerce",
+      "grocery delivery",
+      "social network",
+      "consumer internet",
+      "video calling",
+      "dot-com"
+    ],
+    "detail_terms": [
+      "online",
+      "few"
+    ],
+    "higher_is_better": true,
+    "history": [
+      {
+        "as_of": "1995-12-31",
+        "value": 0.04,
+        "label": "In 1995 (year only on page)",
+        "source_url": "https://en.wikipedia.org/wiki/Internet_access"
+      },
+      {
+        "as_of": "2005-12-31",
+        "value": 16,
+        "label": "ITU, worldwide row (year only)",
+        "source_url": "https://en.wikipedia.org/wiki/Global_Internet_usage"
+      },
+      {
+        "as_of": "2010-12-31",
+        "value": 30,
+        "label": "ITU, worldwide row (year only)",
+        "source_url": "https://en.wikipedia.org/wiki/Global_Internet_usage"
+      }
+    ]
+  },
+  {
     "id": "li_ion_pack_price",
     "metric": "Average lithium-ion battery pack price (volume-weighted, all segments)",
-    "kind": "battery",
     "value": 115,
     "unit": "USD/kWh",
     "as_of": "2024-12-10",
     "source_url": "https://about.bnef.com/blog/lithium-ion-battery-pack-prices-see-largest-drop-since-2017-falling-to-115-per-kilowatt-hour-bloombergnef/",
-    "source_title": "BloombergNEF — Lithium-ion battery pack prices see largest drop since 2017, falling to $115 per kilowatt-hour"
+    "source_title": "BloombergNEF — Lithium-ion battery pack prices see largest drop since 2017, falling to $115 per kilowatt-hour",
+    "kinds": [
+      "battery",
+      "cost"
+    ],
+    "keywords": [
+      "micromobility",
+      "personal transport"
+    ],
+    "detail_terms": [
+      "pack",
+      "packs",
+      "range"
+    ],
+    "higher_is_better": false,
+    "threshold": 100,
+    "threshold_source_url": "https://about.bnef.com/blog/lithium-ion-battery-pack-prices-see-largest-drop-since-2017-falling-to-115-per-kilowatt-hour-bloombergnef/",
+    "threshold_note": "BloombergNEF describes $100/kWh as a threshold that BEV packs crossed for the first time in 2024."
   },
   {
     "id": "bev_pack_price",
     "metric": "Average battery-electric-vehicle battery pack price",
-    "kind": "battery",
     "value": 97,
     "unit": "USD/kWh",
     "as_of": "2024-12-10",
     "source_url": "https://about.bnef.com/blog/lithium-ion-battery-pack-prices-see-largest-drop-since-2017-falling-to-115-per-kilowatt-hour-bloombergnef/",
-    "source_title": "BloombergNEF — Lithium-ion battery pack prices see largest drop since 2017, falling to $115 per kilowatt-hour"
+    "source_title": "BloombergNEF — Lithium-ion battery pack prices see largest drop since 2017, falling to $115 per kilowatt-hour",
+    "kinds": [
+      "battery",
+      "cost"
+    ],
+    "keywords": [
+      "automotive",
+      "electric vehicles",
+      "batteries"
+    ],
+    "detail_terms": [
+      "pack",
+      "packs",
+      "range",
+      "profitable"
+    ],
+    "higher_is_better": false,
+    "threshold": 100,
+    "threshold_source_url": "https://about.bnef.com/blog/lithium-ion-battery-pack-prices-see-largest-drop-since-2017-falling-to-115-per-kilowatt-hour-bloombergnef/",
+    "threshold_note": "BloombergNEF describes $100/kWh as a threshold that BEV packs crossed for the first time in 2024."
   },
   {
     "id": "solar_pv_lcoe",
     "metric": "Global weighted-average LCOE of new utility-scale solar PV",
-    "kind": "cost",
     "value": 0.044,
     "unit": "USD/kWh",
     "as_of": "2023-12-31",
     "source_url": "https://www.irena.org/Publications/2024/Sep/Renewable-Power-Generation-Costs-in-2023",
-    "source_title": "IRENA — Renewable Power Generation Costs in 2023"
+    "source_title": "IRENA — Renewable Power Generation Costs in 2023",
+    "kinds": [
+      "cost"
+    ],
+    "keywords": [
+      "solar power",
+      "renewable energy"
+    ],
+    "higher_is_better": false
   },
   {
     "id": "onshore_wind_lcoe",
     "metric": "Global weighted-average LCOE of new onshore wind",
-    "kind": "cost",
     "value": 0.033,
     "unit": "USD/kWh",
     "as_of": "2023-12-31",
     "source_url": "https://www.irena.org/Publications/2024/Sep/Renewable-Power-Generation-Costs-in-2023",
-    "source_title": "IRENA — Renewable Power Generation Costs in 2023"
+    "source_title": "IRENA — Renewable Power Generation Costs in 2023",
+    "kinds": [
+      "cost"
+    ],
+    "keywords": [
+      "wind power",
+      "renewable energy"
+    ],
+    "higher_is_better": false
   },
   {
     "id": "renewable_capacity_added",
     "metric": "Renewable power capacity added worldwide in the year",
-    "kind": "cost",
     "value": 585,
     "unit": "GW",
     "as_of": "2024-12-31",
@@ -52,17 +188,26 @@
   {
     "id": "ev_sales",
     "metric": "Electric car sales worldwide in the year",
-    "kind": "demand",
     "value": 17,
     "unit": "million cars",
     "as_of": "2024-12-31",
-    "source_url": "https://www.iea.org/reports/global-ev-outlook-2025",
-    "source_title": "IEA — Global EV Outlook 2025"
+    "source_url": "https://www.iea.org/reports/global-ev-outlook-2025/trends-in-electric-car-markets-2",
+    "source_title": "IEA — Global EV Outlook 2025: Trends in electric car markets",
+    "kinds": [
+      "demand"
+    ],
+    "keywords": [
+      "electric vehicles"
+    ],
+    "detail_terms": [
+      "sales",
+      "buyers"
+    ],
+    "higher_is_better": true
   },
   {
     "id": "internet_users",
     "metric": "People using the internet worldwide",
-    "kind": "distribution",
     "value": 5.5,
     "unit": "billion people",
     "as_of": "2024-11-27",
@@ -72,7 +217,6 @@
   {
     "id": "top500_leader",
     "metric": "Fastest supercomputer HPL performance (TOP500 #1, El Capitan)",
-    "kind": "compute",
     "value": 1.742,
     "unit": "exaflop/s (Rmax)",
     "as_of": "2024-11-18",
@@ -82,7 +226,6 @@
   {
     "id": "first_exascale",
     "metric": "First system above one exaflop/s on HPL (Frontier)",
-    "kind": "compute",
     "value": 1.102,
     "unit": "exaflop/s (Rmax)",
     "as_of": "2022-05-30",
@@ -92,17 +235,29 @@
   {
     "id": "laptop_soc_transistors",
     "metric": "Transistors on a laptop system-on-chip (Apple M3 Max)",
-    "kind": "compute",
     "value": 92,
     "unit": "billion transistors",
     "as_of": "2023-10-30",
     "source_url": "https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/",
-    "source_title": "Apple Newsroom — Apple unveils M3, M3 Pro, and M3 Max"
+    "source_title": "Apple Newsroom — Apple unveils M3, M3 Pro, and M3 Max",
+    "kinds": [
+      "compute"
+    ],
+    "keywords": [
+      "personal computing",
+      "mobile computing"
+    ],
+    "detail_terms": [
+      "pcs",
+      "powerful",
+      "compute",
+      "processor"
+    ],
+    "higher_is_better": true
   },
   {
     "id": "datacenter_gpu_transistors",
     "metric": "Transistors on a datacenter AI GPU (NVIDIA Blackwell)",
-    "kind": "compute",
     "value": 208,
     "unit": "billion transistors",
     "as_of": "2024-03-18",
@@ -112,17 +267,29 @@
   {
     "id": "small_llm_input_price",
     "metric": "Small LLM input-token price at launch (GPT-4o mini)",
-    "kind": "cost",
     "value": 0.15,
     "unit": "USD per 1M input tokens",
     "as_of": "2024-07-18",
     "source_url": "https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/",
-    "source_title": "OpenAI — GPT-4o mini: advancing cost-efficient intelligence"
+    "source_title": "OpenAI — GPT-4o mini: advancing cost-efficient intelligence",
+    "kinds": [
+      "cost"
+    ],
+    "keywords": [
+      "large language models",
+      "chatbot"
+    ],
+    "detail_terms": [
+      "token",
+      "tokens",
+      "inference",
+      "api"
+    ],
+    "higher_is_better": false
   },
   {
     "id": "small_llm_output_price",
     "metric": "Small LLM output-token price at launch (GPT-4o mini)",
-    "kind": "cost",
     "value": 0.6,
     "unit": "USD per 1M output tokens",
     "as_of": "2024-07-18",
@@ -132,7 +299,6 @@
   {
     "id": "haiku3_input_price",
     "metric": "Small LLM input-token price at launch (Claude 3 Haiku)",
-    "kind": "cost",
     "value": 0.25,
     "unit": "USD per 1M input tokens",
     "as_of": "2024-03-13",
@@ -142,7 +308,6 @@
   {
     "id": "frontier_llm_input_price_2024_03",
     "metric": "Frontier LLM input-token price at launch (Claude 3 Opus)",
-    "kind": "cost",
     "value": 15,
     "unit": "USD per 1M input tokens",
     "as_of": "2024-03-04",
@@ -152,7 +317,6 @@
   {
     "id": "frontier_llm_input_price_2024_06",
     "metric": "Frontier-class LLM input-token price at launch (Claude 3.5 Sonnet)",
-    "kind": "cost",
     "value": 3,
     "unit": "USD per 1M input tokens",
     "as_of": "2024-06-20",
@@ -162,7 +326,6 @@
   {
     "id": "frontier_llm_output_price_2024_06",
     "metric": "Frontier-class LLM output-token price at launch (Claude 3.5 Sonnet)",
-    "kind": "cost",
     "value": 15,
     "unit": "USD per 1M output tokens",
     "as_of": "2024-06-20",

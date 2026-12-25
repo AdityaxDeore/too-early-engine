@@ -52,3 +52,25 @@ def test_validator_rejects_bad_rows() -> None:
 def test_metric_validator_rejects_future_and_unsourced() -> None:
     errors = validate_metric({"id": "x", "metric": "m", "value": "1", "unit": "", "as_of": "2999-01-01", "source_url": "ftp://x"})
     assert len(errors) == 4
+
+
+def test_metrics_with_kinds_are_bound_to_a_domain() -> None:
+    bound = [m for m in load_metrics() if m.get("kinds")]
+    assert len(bound) >= 5
+    assert all(m.get("keywords") for m in bound)
+
+
+def test_binding_validator_requires_sources_for_history_and_threshold() -> None:
+    row = {
+        "id": "x", "metric": "m", "value": 1, "unit": "u", "as_of": "2024-01-01", "source_url": "https://a.org",
+        "kinds": ["cost"], "keywords": [], "threshold": 2, "history": [{"as_of": "2010-01-01", "value": 3}],
+    }
+    errors = " ".join(validate_metric(row))
+    for fragment in ("domain keywords", "higher_is_better", "threshold needs", "history point needs"):
+        assert fragment in errors
+    assert "kinds[]" in " ".join(validate_metric({**row, "kind": "cost"}))
+
+
+def test_trend_only_metric_needs_no_binding() -> None:
+    row = {"id": "x", "metric": "m", "value": 1, "unit": "u", "as_of": "2024-01-01", "source_url": "https://a.org"}
+    assert validate_metric(row) == []

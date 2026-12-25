@@ -789,5 +789,27 @@
     ],
     "source_url": "https://en.wikipedia.org/wiki/Fire_Phone",
     "source_title": "Fire Phone - Wikipedia"
+  },
+  {
+    "name": "Ray-Ban Meta smart glasses",
+    "year": 2023,
+    "type": "product",
+    "outcome": "unknown",
+    "summary": "Camera and audio glasses made with Ray-Ban, announced 27 September 2023 at a starting price of $299. Still on sale, so the outcome is not settled.",
+    "idea_tags": ["smart glasses", "wearables", "cameras"],
+    "blockers": [],
+    "source_url": "https://about.fb.com/news/2023/09/new-ray-ban-meta-smart-glasses/",
+    "source_title": "Meta Newsroom — Introducing the new Ray-Ban | Meta smart glasses"
+  },
+  {
+    "name": "Meta Ray-Ban Display",
+    "year": 2025,
+    "type": "product",
+    "outcome": "unknown",
+    "summary": "Glasses with a built-in display and a wrist controller, announced in September 2025 at $799; walking directions launched in beta for select cities. Too new for an outcome.",
+    "idea_tags": ["smart glasses", "navigation", "head-mounted display", "wearables"],
+    "blockers": [],
+    "source_url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/",
+    "source_title": "Meta Newsroom — Meta Ray-Ban Display"
   }
 ]
