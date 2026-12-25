@@ -34,6 +34,7 @@ TOKEN_BUDGETS: dict[str, int] = {
 class RunContext:
     request: AnalyzeRequest
     idea: str
+    subject: str  # what is analysed: the idea, or in no-idea founder runs the top matched idea
     corpus: Corpus
     retriever: HybridRetriever
     router: ModelRouter
@@ -107,7 +108,7 @@ async def ask(
         task=task,
         tier=tier,
         system=_system(task, instructions),
-        prompt=build_prompt(ctx.idea, blocks, TOKEN_BUDGETS.get(task, 1000)),
+        prompt=build_prompt(ctx.subject, blocks, TOKEN_BUDGETS.get(task, 1000)),
         schema=schema,
         extractive=extractive,
         max_tokens=max_tokens,

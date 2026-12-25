@@ -108,7 +108,7 @@ class HybridRetriever:
         docs: Sequence[Document],
         embedder: Embedder | None = None,
         *,
-        min_coverage: float = 0.5,
+        min_coverage: float = 0.5,  # a lexical hit must cover MORE than half the query's IDF weight
         min_cosine: float = 0.6,
     ) -> None:
         self.docs = list(docs)
@@ -144,7 +144,7 @@ class HybridRetriever:
         relevant = [
             hits[d]
             for d in fused
-            if hits[d].coverage >= self.min_coverage or hits[d].vector_score >= self.min_cosine
+            if hits[d].coverage > self.min_coverage or hits[d].vector_score >= self.min_cosine
         ]
         return rerank(query, relevant, fused)[:k]
 

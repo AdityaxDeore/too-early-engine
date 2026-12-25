@@ -91,3 +91,13 @@ def test_seed_files_override_builtin_and_unsourced_rows_drop(tmp_path: Path) -> 
     assert corpus.origin == "seed"
     assert [a.name for a in corpus.attempts] == ["Sourced"]
     assert load_corpus(tmp_path / "missing").origin == "builtin"
+
+
+def test_half_coverage_is_not_enough() -> None:
+    """'video calling' must not pull in attempts that only mention video or calls."""
+    retriever = HybridRetriever(corpus_documents(load_corpus()))
+    names = {h.doc.title for h in collapse_by_group(retriever.search("video calling", k=24))}
+    assert {"Skype", "AT&T Picturephone"} <= names
+    assert not names & {"IBM Simon", "Quibi"}
+    glasses = {h.doc.title for h in collapse_by_group(retriever.search("smart glasses for navigation", k=24))}
+    assert {"Google Glass", "Microsoft HoloLens", "Magic Leap One"} <= glasses

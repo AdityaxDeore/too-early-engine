@@ -75,14 +75,19 @@ def extractive_counterargument(ctx: RunContext) -> str:
 
 
 def extractive_summary(ctx: RunContext) -> str:
+    lead = ""
     if not ctx.idea:
-        return "No idea given, so no verdict; see the matched ideas in the founder brief."
+        if not ctx.subject or not ctx.matched_seeds:
+            return "No idea given and nothing in the corpus matched the profile, so there is no verdict."
+        seed = ctx.matched_seeds[0]
+        year = f" ({seed.year})" if seed.year else ""
+        lead = f"No idea given; analysed the closest match to your profile, '{ctx.subject}' (from {seed.name}{year}). "
     if not ctx.attempts:
-        return "No sourced earlier attempts matched this idea in the corpus."
+        return lead + "No sourced earlier attempts matched this idea in the corpus."
     names = ", ".join(f"{a.name} ({a.year})" if a.year else a.name for a in ctx.attempts[:4])
     c = ctx.ledger.counts()
-    return (
-        f"Found {len(ctx.attempts)} earlier attempts: {names}. Of {len(ctx.ledger.entries)} recorded blockers, "
+    return lead + (
+        f"Found {len(ctx.attempts)} earlier attempt{'' if len(ctx.attempts) == 1 else 's'}: {names}. Of {len(ctx.ledger.entries)} recorded blockers, "
         f"{c['cleared']} cleared, {c['almost']} almost, {c['still_blocked']} still blocked, {c['unknown']} unknown."
     )
 
