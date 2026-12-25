@@ -31,25 +31,48 @@ def _num(value: object) -> float | None:
 
 
 def _fmt(value: float) -> str:
-    return str(int(value)) if value == int(value) else f"{value:g}"
+    return str(int(value)) if value == int(value) else f"{value:.4g}"
+
+
+def _phrase_in(phrase: str, tags: list[set[str]]) -> bool:
+    tokens = set(tokenize(phrase))
+    return bool(tokens) and any(tokens <= tag for tag in tags)
 
 
 def match_metric(kind: str, detail: str, attempt: SeedAttempt | None, metrics: tuple[SeedMetric, ...]) -> SeedMetric | None:
-    """Pick the registry metric that best fits a blocker (kind + keyword overlap)."""
-    context = set(tokenize(f"{detail} {' '.join(attempt.idea_tags) if attempt else ''}"))
+    """Pick the registry metric that speaks to this blocker, or None.
+
+    A metric must (1) list the blocker kind, (2) share a domain phrase with the
+    attempt's idea tags, and (3) if it declares detail_terms, be named by the
+    blocker text. Kind alone is never enough: a cost metric for LLM tokens says
+    nothing about the price of a headset.
+    """
+    if attempt is None:
+        return None
+    tags = [set(tokenize(t)) for t in attempt.idea_tags]
+    words = set(tokenize(detail))
     best, best_score = None, 0
     for metric in metrics:
-        if metric.kinds and kind not in metric.kinds:
+        if kind not in metric.kinds:
             continue
-        overlap = len(context & set(tokenize(f"{metric.metric} {' '.join(metric.keywords)}")))
-        if metric.keywords and not context & set(tokenize(" ".join(metric.keywords))):
+        domain = sum(1 for k in metric.keywords if _phrase_in(k, tags))
+        if not domain:
             continue
-        if not metric.kinds and overlap < 2:
+        terms = sum(1 for t in metric.detail_terms if set(tokenize(t)) & words)
+        if metric.detail_terms and not terms:
             continue
-        score = overlap + (2 if metric.kinds else 0)
+        score = 2 * domain + terms
         if score > best_score:
             best, best_score = metric, score
     return best
+
+
+def baseline(metric: SeedMetric, attempt_year: int | None) -> tuple[str, float] | None:
+    """Latest sourced history point on or before the attempt year (never extrapolated)."""
+    if not attempt_year:
+        return None
+    past = sorted((d, v) for d, v in metric.history if d[:4].isdigit() and int(d[:4]) <= attempt_year)
+    return past[-1] if past and past[-1][1] else None
 
 
 def assess(metric: SeedMetric, attempt_year: int | None) -> tuple[str, str]:
@@ -65,14 +88,25 @@ def assess(metric: SeedMetric, attempt_year: int | None) -> tuple[str, str]:
         gap = (t / value if value else float("inf")) if metric.higher_is_better else value / t if t else float("inf")
         status = "almost" if gap <= NEAR_RATIO else "still_blocked"
         return status, f"{_fmt(value)} vs registry threshold {_fmt(t)}"
-    if metric.history and attempt_year:
-        past = sorted((d, v) for d, v in metric.history if d[:4].isdigit() and int(d[:4]) <= attempt_year)
-        if past and past[-1][1]:
-            base = past[-1][1]
-            gain = value / base if metric.higher_is_better else base / value if value else 0.0
-            status = "cleared" if gain >= CLEARED_GAIN else "almost" if gain >= ALMOST_GAIN else "still_blocked"
-            return status, f"{gain:.1f}x change since {past[-1][0]}"
+    base = baseline(metric, attempt_year)
+    if base is not None:
+        gain = value / base[1] if metric.higher_is_better else base[1] / value if value else 0.0
+        status = "cleared" if gain >= CLEARED_GAIN else "almost" if gain >= ALMOST_GAIN else "still_blocked"
+        return status, f"{gain:.1f}x change since {base[0]}"
     return "unknown", "registry has no threshold or history for this metric"
+
+
+def wake_threshold(metric: SeedMetric, attempt_year: int | None) -> str:
+    """The value that would clear the blocker: registry threshold, else 10x the attempt-era level."""
+    unit = f" {metric.unit}" if metric.unit else ""
+    if metric.threshold is not None:
+        return f"{'>=' if metric.higher_is_better else '<='} {_fmt(metric.threshold)}{unit}"
+    base = baseline(metric, attempt_year)
+    if base is None:
+        return "not set in registry"
+    goal = base[1] * CLEARED_GAIN if metric.higher_is_better else base[1] / CLEARED_GAIN
+    direction = "above" if metric.higher_is_better else "below"
+    return f"{'>=' if metric.higher_is_better else '<='} {_fmt(goal)}{unit} ({_fmt(CLEARED_GAIN)}x {direction} {_fmt(base[1])} in {base[0][:4]})"
 
 
 def evaluate(entry: LedgerEntry, attempt: SeedAttempt | None, ctx: RunContext) -> bool:
@@ -108,7 +142,7 @@ def wake_conditions(ctx: RunContext) -> list[WakeCondition]:
     out = []
     for name, entry in worst.items():
         metric = next(m for m in ctx.corpus.metrics if m.metric == name)
-        threshold = f"{_fmt(metric.threshold)} {metric.unit}".strip() if metric.threshold is not None else "not set in registry"
+        threshold = wake_threshold(metric, entry.attempt_year)
         out.append(
             WakeCondition(
                 metric=name,
