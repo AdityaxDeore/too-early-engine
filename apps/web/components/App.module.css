@@ -1,0 +1,5 @@
+/* Hallmark · module of app/globals.css · stamp, tokens and critique live there · app shell */
+.region { scroll-margin-top: var(--space-lg); }
+.region:focus { outline: none; }
+.pending { padding-block: var(--section-gap-s); display: grid; gap: var(--space-xl); }
+.pendingTitle { font-size: var(--text-section); }

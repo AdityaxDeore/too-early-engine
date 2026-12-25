@@ -1,0 +1,9 @@
+.hero { min-height: calc(100svh - 88px); display: flex; }
+.inner { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-2xl); padding-block: var(--space-xl) var(--space-lg); }
+.ask { max-width: 60rem; }
+.title { font-size: var(--text-display); line-height: 1; max-width: 13ch; }
+.lede { margin-top: var(--space-md); margin-bottom: var(--space-xl); max-width: 40ch; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
+@media (max-width: 40rem) {
+  .inner { padding-block: var(--space-md) var(--space-lg); gap: var(--space-xl); }
+  .lede { margin-bottom: var(--space-lg); }
+}

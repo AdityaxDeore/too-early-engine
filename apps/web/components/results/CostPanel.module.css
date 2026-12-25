@@ -1,0 +1,58 @@
+/* Hallmark · module of app/globals.css · stamp, tokens and critique live there · result ledger */
+/* Hallmark · dismissed 23 · the compareSpent fill is a 14px cost bar inside a 56rem column, far under five percent of the viewport */
+.panel { display: grid; gap: var(--space-xl); }
+
+.figures { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); margin: 0; border-top: var(--rule-hair) solid var(--color-rule-strong); }
+.figures > div { padding: var(--space-lg) var(--space-lg) 0; border-left: var(--rule-hair) solid var(--color-rule); }
+.figures > div:first-child { padding-left: 0; border-left: 0; }
+.figures dt { font-size: var(--text-sm); color: var(--color-muted); }
+.figures dd { margin: var(--space-xs) 0 0; font-size: var(--text-2xl); color: var(--color-ink); line-height: 1.1; }
+.total dd { font-size: var(--text-figure); color: var(--color-accent); line-height: 1; letter-spacing: -0.03em; }
+.compare { display: grid; gap: var(--space-sm); max-width: 56rem; }
+.compareHead { font-size: var(--text-lead); color: var(--color-ink); }
+.compareHead :global(.figure) { color: var(--color-accent); }
+.compareBar { position: relative; height: 14px; border: 1px solid var(--color-rule-strong); border-radius: 2px; background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in oklab, var(--color-frozen) 12%, transparent) 6px 7px); overflow: hidden; }
+.compareSpent { position: absolute; inset: 0; background: var(--color-accent); transform-origin: left center; transform: scaleX(var(--share, 0)); }
+.compareKey { display: flex; justify-content: space-between; gap: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.compareKey :global(.figure) { color: var(--color-ink); }
+.tiers { display: flex; gap: 2px; min-height: 40px; }
+.tierSeg { display: flex; align-items: center; min-width: 4.5rem; flex-basis: 0; padding-inline: var(--space-sm); border-radius: 2px; background: var(--color-paper-2); border-top: 2px solid var(--color-dormant); }
+.tierSeg[data-tier="small"] { border-top-color: var(--color-melt); }
+.tierSeg[data-tier="critic"] { border-top-color: var(--color-frozen); }
+.tierSeg[data-tier="strong"] { border-top-color: var(--color-accent); }
+.tierText { font-size: var(--text-xs); color: var(--color-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.free { max-width: 60ch; color: var(--color-ink-2); }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl) var(--gap-columns); margin-top: var(--space-lg); }
+.block { min-width: 0; }
+.blockTitle { font-size: var(--text-title); margin-bottom: var(--space-md); }
+
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.table th, .table td { padding: var(--space-sm) var(--space-sm) var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); text-align: left; vertical-align: top; }
+.table thead th { font-weight: 400; color: var(--color-muted); }
+.table tbody th { font-weight: 400; }
+.num { text-align: right !important; padding-right: 0 !important; padding-left: var(--space-md) !important; white-space: nowrap; }
+.model { display: block; color: var(--color-ink); font-weight: 600; }
+.tier { display: block; color: var(--color-muted); }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+.stepRow { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-md); font-size: var(--text-sm); }
+.stepName { color: var(--color-ink); }
+.bar { position: relative; height: 10px; border-radius: 2px; background: var(--color-paper-3); overflow: hidden; }
+.barFill { position: absolute; inset: 0; background: var(--color-melt); transform-origin: left center; transform: scaleX(var(--share, 0)); }
+.stepFig { color: var(--color-ink-2); white-space: nowrap; }
+
+@media (max-width: 60rem) {
+  .figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .total { grid-column: 1 / -1; padding-bottom: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .figures > div:nth-child(2) { padding-left: 0; border-left: 0; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .figures dd { font-size: var(--text-xl); }
+  .figures .total dd { font-size: var(--text-figure); }
+  .figures > div { padding: var(--space-md) var(--space-sm) 0; }
+  .stepRow { grid-template-columns: 5.5rem minmax(0, 1fr); }
+  .stepFig { grid-column: 2; }
+}

@@ -1,0 +1,3 @@
+.error { display: grid; justify-items: start; gap: var(--space-md); padding-block: var(--section-gap-s); }
+.title { font-size: var(--text-section); }
+.message { max-width: 60ch; color: var(--color-error); font-size: var(--text-lead); }
