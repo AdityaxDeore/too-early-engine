@@ -1,0 +1,97 @@
+"""Embedding providers: deterministic hash embeddings (offline) + provider interface."""
+
+from __future__ import annotations
+
+import hashlib
+import math
+from collections.abc import Sequence
+from typing import Protocol
+
+import httpx
+
+from .text import tokenize
+
+
+class Embedder(Protocol):
+    name: str
+    dim: int
+
+    def embed(self, texts: Sequence[str]) -> list[list[float]]: ...
+
+
+def cosine(a: Sequence[float], b: Sequence[float]) -> float:
+    dot = sum(x * y for x, y in zip(a, b, strict=False))
+    na = math.sqrt(sum(x * x for x in a))
+    nb = math.sqrt(sum(y * y for y in b))
+    return 0.0 if na == 0 or nb == 0 else dot / (na * nb)
+
+
+class HashEmbedder:
+    """Feature-hashing embedder: stemmed words + char trigrams, signed buckets.
+
+    Deterministic across runs and machines (blake2b, not Python's salted hash),
+    so demo mode and tests are reproducible with zero keys.
+    """
+
+    name = "hash-embed-v1"
+
+    def __init__(self, dim: int = 256) -> None:
+        self.dim = dim
+
+    def _bucket(self, feature: str) -> tuple[int, float]:
+        digest = hashlib.blake2b(feature.encode(), digest_size=8).digest()
+        value = int.from_bytes(digest, "big")
+        return value % self.dim, 1.0 if (value >> 63) & 1 else -1.0
+
+    def embed_one(self, text: str) -> list[float]:
+        vec = [0.0] * self.dim
+        for token in tokenize(text):
+            idx, sign = self._bucket("w:" + token)
+            vec[idx] += sign
+            padded = f"#{token}#"
+            for i in range(len(padded) - 2):
+                idx, sign = self._bucket("c:" + padded[i : i + 3])
+                vec[idx] += 0.5 * sign
+        norm = math.sqrt(sum(v * v for v in vec))
+        return [v / norm for v in vec] if norm else vec
+
+    def embed(self, texts: Sequence[str]) -> list[list[float]]:
+        return [self.embed_one(t) for t in texts]
+
+
+class ProviderEmbedder:
+    """OpenAI-compatible /embeddings endpoint (OpenAI, NVIDIA, Ollama).
+
+    Used only when keys are configured; any failure falls back to the hash
+    embedder so retrieval never hard-fails.
+    """
+
+    def __init__(
+        self,
+        *,
+        base_url: str,
+        model: str,
+        api_key: str | None,
+        dim: int,
+        client: httpx.Client | None = None,
+        fallback: Embedder | None = None,
+    ) -> None:
+        self.name = f"provider:{model}"
+        self.dim = dim
+        self._url = base_url.rstrip("/") + "/embeddings"
+        self._model = model
+        self._headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+        self._client = client or httpx.Client(timeout=20.0)
+        self._fallback = fallback or HashEmbedder(dim)
+
+    def embed(self, texts: Sequence[str]) -> list[list[float]]:
+        try:
+            resp = self._client.post(self._url, json={"model": self._model, "input": list(texts)}, headers=self._headers)
+            resp.raise_for_status()
+            rows = sorted(resp.json()["data"], key=lambda r: r["index"])
+            vectors = [list(map(float, r["embedding"])) for r in rows]
+            if len(vectors) != len(texts):
+                raise ValueError("embedding count mismatch")
+            return vectors
+        except (httpx.HTTPError, KeyError, ValueError, TypeError):
+            return self._fallback.embed(texts)
