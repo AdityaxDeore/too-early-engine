@@ -117,6 +117,11 @@ class HybridRetriever:
         self._tokens = [tokenize(f"{d.title} {d.text}") for d in self.docs]
         self.bm25 = BM25(self._tokens)
         self._vectors = self.embedder.embed([f"{d.title}. {d.text}" for d in self.docs]) if self.docs else []
+        self._index_fallback = self._used_fallback()
+        self.vector_skipped = 0  # searches that ran lexical-only because index and query embedders differed
+
+    def _used_fallback(self) -> bool:
+        return bool(getattr(self.embedder, "last_used_fallback", False))
 
     def search(self, query: str, k: int = 8, pool: int = 30) -> list[Hit]:
         q_tokens = tokenize(query)
@@ -132,9 +137,15 @@ class HybridRetriever:
                 lexical.append(doc.id)
         lexical.sort(key=lambda d: hits[d].lexical_score, reverse=True)
         q_vec = self.embedder.embed([query])[0]
-        for doc, vec in zip(self.docs, self._vectors, strict=True):
-            hits[doc.id].vector_score = cosine(q_vec, vec)
-        vector = sorted(hits, key=lambda d: hits[d].vector_score, reverse=True)[:pool]
+        # Index and query vectors from different embedders (provider vs hash fallback) are not
+        # comparable; scoring them would rank noise, so drop to lexical-only and count it.
+        vector: list[str] = []
+        if self._used_fallback() == self._index_fallback:
+            for doc, vec in zip(self.docs, self._vectors, strict=True):
+                hits[doc.id].vector_score = cosine(q_vec, vec)
+            vector = sorted(hits, key=lambda d: hits[d].vector_score, reverse=True)[:pool]
+        else:
+            self.vector_skipped += 1
         lexical = lexical[:pool]
         for rank, doc_id in enumerate(lexical, 1):
             hits[doc_id].lexical_rank = rank

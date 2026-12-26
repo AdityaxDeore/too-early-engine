@@ -84,8 +84,11 @@ class ProviderEmbedder:
         self._headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
         self._client = client or httpx.Client(timeout=20.0)
         self._fallback = fallback or HashEmbedder(dim)
+        self.last_used_fallback = False  # True when the latest embed() call returned fallback vectors
+        self.fallback_calls = 0
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:
+        self.last_used_fallback = False
         try:
             resp = self._client.post(self._url, json={"model": self._model, "input": list(texts)}, headers=self._headers)
             resp.raise_for_status()
@@ -95,6 +98,8 @@ class ProviderEmbedder:
                 raise ValueError("embedding count mismatch")
             return vectors
         except (httpx.HTTPError, KeyError, ValueError, TypeError):
+            self.last_used_fallback = True
+            self.fallback_calls += 1
             return self._fallback.embed(texts)
 
 

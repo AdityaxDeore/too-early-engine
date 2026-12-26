@@ -87,3 +87,44 @@ def test_engine_retriever_uses_configured_embedder(monkeypatch):
     assert isinstance(engine.retriever.embedder, ProviderEmbedder)
     assert len(engine.retriever._vectors[0]) == 3
     assert Engine(Settings.from_env({})).retriever.embedder.name == "hash-embed-v1"
+
+
+def test_provider_embedder_reports_fallback_use():
+    state = {"ok": True}
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        if not state["ok"]:
+            return httpx.Response(500)
+        n = len(json.loads(req.content)["input"])
+        return httpx.Response(200, json={"data": [{"index": i, "embedding": [1.0, 0.0, 0.0]} for i in range(n)]})
+
+    emb = ProviderEmbedder(base_url="http://x", model="m", api_key=None, dim=3, client=_client(handler))
+    emb.embed(["a"])
+    assert (emb.last_used_fallback, emb.fallback_calls) == (False, 0)
+    state["ok"] = False
+    emb.embed(["a"])
+    assert (emb.last_used_fallback, emb.fallback_calls) == (True, 1)
+    state["ok"] = True
+    emb.embed(["a"])
+    assert (emb.last_used_fallback, emb.fallback_calls) == (False, 1)
+
+
+def test_retriever_skips_vector_channel_when_index_and_query_embedders_differ():
+    from too_early_engine.rag import Document, HybridRetriever
+
+    state = {"ok": True}
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        if not state["ok"]:
+            return httpx.Response(500)
+        n = len(json.loads(req.content)["input"])
+        return httpx.Response(200, json={"data": [{"index": i, "embedding": [1.0, 0.0, 0.0]} for i in range(n)]})
+
+    emb = ProviderEmbedder(base_url="http://x", model="m", api_key=None, dim=3, client=_client(handler))
+    docs = [Document(id="d1", title="Solar tracker", text="solar panel tracker motor"), Document(id="d2", title="Other", text="unrelated")]
+    retriever = HybridRetriever(docs, emb)
+    assert [h.doc.id for h in retriever.search("solar tracker")][:1] == ["d1"] and retriever.vector_skipped == 0
+    state["ok"] = False  # provider drops after indexing: query vector would be hash noise
+    hits = retriever.search("solar tracker")
+    assert retriever.vector_skipped == 1
+    assert hits and hits[0].doc.id == "d1" and all(h.vector_score == 0.0 for h in hits)
