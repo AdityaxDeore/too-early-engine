@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import logging
@@ -123,9 +124,34 @@ class SemanticCache:
         self.threshold, self.max_items = threshold, max_items
         self._entries: list[_SemanticEntry] = []
         self._lock = threading.Lock()
+        self._embed_lock = threading.Lock()
+        self.skipped = 0  # lookups/stores skipped because the provider embedder fell back
+
+    def _embed(self, text: str) -> list[float] | None:
+        """Embed one prompt; None when a provider embedder fell back to hash vectors.
+
+        Fallback vectors live in a different space than provider vectors, so they must
+        neither be stored nor compared. The embed lock keeps `last_used_fallback`
+        attributable to this call when several worker threads share the embedder.
+        """
+        with self._embed_lock:
+            vec = self.embedder.embed([text])[0]
+            if getattr(self.embedder, "last_used_fallback", False):
+                self.skipped += 1
+                return None
+        return vec
+
+    async def aget(self, namespace: str, text: str) -> Any | None:
+        """Async lookup: the (possibly network-bound) embed runs off the event loop."""
+        return await asyncio.to_thread(self.get, namespace, text)
+
+    async def aput(self, namespace: str, text: str, value: Any) -> None:
+        await asyncio.to_thread(self.put, namespace, text, value)
 
     def get(self, namespace: str, text: str) -> Any | None:
-        vec = self.embedder.embed([text])[0]
+        vec = self._embed(text)
+        if vec is None:
+            return None
         with self._lock:
             best, best_sim = None, self.threshold
             for entry in self._entries:
@@ -137,7 +163,9 @@ class SemanticCache:
             return best.value if best else None
 
     def put(self, namespace: str, text: str, value: Any) -> None:
-        vec = self.embedder.embed([text])[0]
+        vec = self._embed(text)
+        if vec is None:
+            return
         with self._lock:
             self._entries.append(_SemanticEntry(namespace, vec, value))
             if len(self._entries) > self.max_items:

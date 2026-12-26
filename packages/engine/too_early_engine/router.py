@@ -14,6 +14,7 @@ from pydantic import BaseModel, ValidationError
 
 from .cache import KV, ExactCache, MemoryKV, SemanticCache, cache_key
 from .config import Settings
+from .embeddings import make_embedder
 from .meter import BudgetExceeded, CallRecord, RunMeter
 from .models import Tier
 from .pricing import PriceTable
@@ -120,7 +121,13 @@ class ModelRouter:
             if settings.ollama_enabled and settings.ollama_base_url:
                 base = settings.ollama_base_url.rstrip("/") + "/v1"
                 providers["ollama"] = OpenAICompatProvider("ollama", base, None, client)
-        return cls(providers, build_chains(providers, settings.models), PriceTable(settings.price_table_json), kv=kv)
+        return cls(
+            providers,
+            build_chains(providers, settings.models),
+            PriceTable(settings.price_table_json),
+            kv=kv,
+            semantic=SemanticCache(make_embedder(settings)),
+        )
 
     # ---- routing ---------------------------------------------------------
 
@@ -157,7 +164,8 @@ class ModelRouter:
         tier = self.route_tier(req)
         namespace = f"{req.task}:{req.schema.__name__}:{tier}"
         key = cache_key(namespace, req.system, req.prompt)
-        for source, cached in (("cache", self.exact.get(key)), ("semantic_cache", self.semantic.get(namespace, req.prompt))):
+        for source in ("cache", "semantic_cache"):
+            cached = self.exact.get(key) if source == "cache" else await self.semantic.aget(namespace, req.prompt)
             if cached is not None:
                 try:
                     value = req.schema.model_validate(cached["value"])
@@ -184,7 +192,7 @@ class ModelRouter:
                 "strong_cost": self.strong_equivalent(record.tokens_in, record.tokens_out),
             }
             self.exact.put(key, entry)
-            self.semantic.put(namespace, req.prompt, entry)
+            await self.semantic.aput(namespace, req.prompt, entry)
             return RouterResult(value, "model", spec.model)
         if budget_blocked:
             raise BudgetExceeded(f"no model in the {tier} chain fits the remaining budget")
