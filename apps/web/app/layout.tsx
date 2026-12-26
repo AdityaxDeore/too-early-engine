@@ -4,6 +4,7 @@ import "@fontsource-variable/azeret-mono/wght.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { PwaUpdate } from "@/components/PwaUpdate";
 
 export const metadata: Metadata = {
   title: "Too Early: was your idea just early?",
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
     "Find who tried your idea before, what stopped them, whether that blocker has cleared, and what would wake the idea up.",
   applicationName: "Too Early",
   manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "Too Early", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {
@@ -22,7 +24,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <PwaUpdate />
+      </body>
     </html>
   );
 }
