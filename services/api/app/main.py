@@ -18,6 +18,7 @@ from too_early_engine.cache import make_kv
 from too_early_engine.config import repo_root
 from too_early_engine.models import TraceStep
 from too_early_engine.safety import InputRejected, mask_pii
+from too_early_engine.semantic_store import SemanticStore
 from too_early_engine.store import Store
 
 from . import errors
@@ -51,7 +52,11 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None, s
     settings = settings or Settings.from_env()
     store = store or Store(settings.database_url)
     # Exact LLM cache: Redis when configured, else persisted in the DB's cache_entries table.
-    engine = engine or Engine(settings, kv=make_kv(settings.redis_url) if settings.redis_url else store)
+    engine = engine or Engine(
+        settings,
+        kv=make_kv(settings.redis_url) if settings.redis_url else store,
+        semantic_backend=SemanticStore(store),
+    )
     services = Services(settings, engine, store)
 
     @asynccontextmanager

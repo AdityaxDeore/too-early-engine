@@ -109,6 +109,13 @@ class ExactCache:
         self.kv.set(self.prefix + key, json.dumps(value), self.ttl_s)
 
 
+class SemanticBackend(Protocol):
+    """Durable store for semantic entries; vectors are scoped by embedder name."""
+
+    def lookup(self, namespace: str, embedder: str, vec: Sequence[float], threshold: float) -> Any | None: ...
+    def save(self, namespace: str, embedder: str, text: str, vec: Sequence[float], value: Any) -> None: ...
+
+
 @dataclass
 class _SemanticEntry:
     namespace: str
@@ -119,13 +126,21 @@ class _SemanticEntry:
 class SemanticCache:
     """Nearest-neighbour cache over prompt embeddings within a namespace."""
 
-    def __init__(self, embedder: Embedder | None = None, threshold: float = 0.97, max_items: int = 512) -> None:
+    def __init__(
+        self,
+        embedder: Embedder | None = None,
+        threshold: float = 0.97,
+        max_items: int = 512,
+        backend: SemanticBackend | None = None,
+    ) -> None:
         self.embedder = embedder or HashEmbedder()
+        self.backend = backend
         self.threshold, self.max_items = threshold, max_items
         self._entries: list[_SemanticEntry] = []
         self._lock = threading.Lock()
         self._embed_lock = threading.Lock()
         self.skipped = 0  # lookups/stores skipped because the provider embedder fell back
+        self.backend_errors = 0  # durable-store failures; the in-process cache keeps working
 
     def _embed(self, text: str) -> list[float] | None:
         """Embed one prompt; None when a provider embedder fell back to hash vectors.
@@ -160,7 +175,16 @@ class SemanticCache:
                 sim = cosine(vec, entry.vector)
                 if sim >= best_sim:
                     best, best_sim = entry, sim
-            return best.value if best else None
+            if best:
+                return best.value
+        if self.backend is None:
+            return None
+        try:
+            return self.backend.lookup(namespace, self.embedder.name, vec, self.threshold)
+        except Exception:  # noqa: BLE001 - a broken DB must degrade to a miss, not fail the request
+            self.backend_errors += 1
+            log.warning("semantic cache backend lookup failed", exc_info=True)
+            return None
 
     def put(self, namespace: str, text: str, value: Any) -> None:
         vec = self._embed(text)
@@ -170,3 +194,10 @@ class SemanticCache:
             self._entries.append(_SemanticEntry(namespace, vec, value))
             if len(self._entries) > self.max_items:
                 self._entries.pop(0)
+        if self.backend is None:
+            return
+        try:
+            self.backend.save(namespace, self.embedder.name, text, vec, value)
+        except Exception:  # noqa: BLE001 - persistence is best-effort
+            self.backend_errors += 1
+            log.warning("semantic cache backend save failed", exc_info=True)

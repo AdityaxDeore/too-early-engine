@@ -12,7 +12,7 @@ from typing import Literal
 import httpx
 from pydantic import BaseModel, ValidationError
 
-from .cache import KV, ExactCache, MemoryKV, SemanticCache, cache_key
+from .cache import KV, ExactCache, MemoryKV, SemanticBackend, SemanticCache, cache_key
 from .config import Settings
 from .embeddings import make_embedder
 from .meter import BudgetExceeded, CallRecord, RunMeter
@@ -106,7 +106,12 @@ class ModelRouter:
 
     @classmethod
     def from_settings(
-        cls, settings: Settings, *, kv: KV | None = None, client: httpx.AsyncClient | None = None
+        cls,
+        settings: Settings,
+        *,
+        kv: KV | None = None,
+        semantic_backend: SemanticBackend | None = None,
+        client: httpx.AsyncClient | None = None,
     ) -> ModelRouter:
         providers: dict[str, Provider] = {}
         if not settings.force_demo:
@@ -126,7 +131,7 @@ class ModelRouter:
             build_chains(providers, settings.models),
             PriceTable(settings.price_table_json),
             kv=kv,
-            semantic=SemanticCache(make_embedder(settings)),
+            semantic=SemanticCache(make_embedder(settings), backend=semantic_backend),
         )
 
     # ---- routing ---------------------------------------------------------

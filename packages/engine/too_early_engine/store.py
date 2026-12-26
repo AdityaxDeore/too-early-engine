@@ -22,6 +22,7 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    Index,
     Integer,
     String,
     Text,
@@ -59,9 +60,9 @@ class Embedding(TypeDecorator[list[float]]):
     impl = JSON
     cache_ok = True
 
-    def __init__(self, dim: int = EMBED_DIM) -> None:
+    def __init__(self, dim: int | None = EMBED_DIM) -> None:
         super().__init__()
-        self.dim = dim
+        self.dim = dim  # None = unconstrained pgvector column (any embedder dimension)
 
     def load_dialect_impl(self, dialect: Dialect) -> TypeEngine[Any]:
         if dialect.name == "postgresql":
@@ -193,6 +194,20 @@ class CacheEntry(Base):
     key: Mapped[str] = mapped_column(String(128), primary_key=True)
     value: Mapped[str] = mapped_column(Text)
     embedding: Mapped[list[float] | None] = mapped_column(Embedding(), nullable=True)
+    expires_at: Mapped[float] = mapped_column(Float, index=True)
+
+
+class SemanticCacheRow(Base):
+    """One persisted semantic-cache entry, valid only for the embedder that produced its vector."""
+
+    __tablename__ = "semantic_cache"
+    __table_args__ = (Index("ix_semantic_cache_scope", "namespace", "embedder", "dim"),)
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)  # sha256(namespace, embedder, text)
+    namespace: Mapped[str] = mapped_column(String(256))
+    embedder: Mapped[str] = mapped_column(String(128))
+    dim: Mapped[int] = mapped_column(Integer)
+    embedding: Mapped[list[float]] = mapped_column(Embedding(None))
+    value: Mapped[str] = mapped_column(Text)  # JSON
     expires_at: Mapped[float] = mapped_column(Float, index=True)
 
 

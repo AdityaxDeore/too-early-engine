@@ -11,7 +11,7 @@ from .agents.founder import competitor_analyst, experiment_coach, innovator, mat
 from .agents.historian import historian, retrieve
 from .agents.judge import critic, judge, needs_critic
 from .agents.scout import scout
-from .cache import KV
+from .cache import KV, SemanticBackend
 from .config import Settings
 from .corpus import Corpus, load_corpus
 from .embeddings import make_embedder
@@ -58,10 +58,11 @@ class Engine:
         corpus: Corpus | None = None,
         router: ModelRouter | None = None,
         kv: KV | None = None,
+        semantic_backend: SemanticBackend | None = None,
     ) -> None:
         self.settings = settings or Settings.from_env()
         self.corpus = corpus or load_corpus(self.settings.seed_dir)
-        self.router = router or ModelRouter.from_settings(self.settings, kv=kv)
+        self.router = router or ModelRouter.from_settings(self.settings, kv=kv, semantic_backend=semantic_backend)
         self.retriever = HybridRetriever(corpus_documents(self.corpus), make_embedder(self.settings))
         self.evidence_cache = EvidenceCache()
         self.dag = build_dag()
