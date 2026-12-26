@@ -138,7 +138,6 @@ class SemanticCache:
         self.threshold, self.max_items = threshold, max_items
         self._entries: list[_SemanticEntry] = []
         self._lock = threading.Lock()
-        self._embed_lock = threading.Lock()
         self.skipped = 0  # lookups/stores skipped because the provider embedder fell back
         self.backend_errors = 0  # durable-store failures; the in-process cache keeps working
 
@@ -146,15 +145,19 @@ class SemanticCache:
         """Embed one prompt; None when a provider embedder fell back to hash vectors.
 
         Fallback vectors live in a different space than provider vectors, so they must
-        neither be stored nor compared. The embed lock keeps `last_used_fallback`
-        attributable to this call when several worker threads share the embedder.
+        neither be stored nor compared. Embedders offering `embed_checked` report the
+        fallback per call, so provider requests run concurrently with no global lock.
         """
-        with self._embed_lock:
-            vec = self.embedder.embed([text])[0]
-            if getattr(self.embedder, "last_used_fallback", False):
+        checked = getattr(self.embedder, "embed_checked", None)
+        if checked is not None:
+            vectors, fell_back = checked([text])
+        else:
+            vectors, fell_back = self.embedder.embed([text]), False
+        if fell_back:
+            with self._lock:
                 self.skipped += 1
-                return None
-        return vec
+            return None
+        return vectors[0]
 
     async def aget(self, namespace: str, text: str) -> Any | None:
         """Async lookup: the (possibly network-bound) embed runs off the event loop."""

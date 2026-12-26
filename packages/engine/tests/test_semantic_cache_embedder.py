@@ -74,3 +74,27 @@ def test_hash_default_is_deterministic_across_instances() -> None:
     b.put("ns", "explain the cache", "X")
     assert a._entries[0].vector == b._entries[0].vector
     assert a.get("ns", "explain the cache") == "X"
+
+
+def test_concurrent_embeds_overlap_and_attribute_fallback_per_call() -> None:
+    barrier = threading.Barrier(3, timeout=5)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if "bad" in request.read().decode():
+            return httpx.Response(500)
+        barrier.wait()  # deadlocks (BrokenBarrierError) if provider calls are serialized
+        return _ok(request)
+
+    cache = SemanticCache(_provider(handler))
+    results: dict[str, object] = {}
+
+    def work(name: str) -> None:
+        results[name] = cache.put("ns", name, name)
+
+    threads = [threading.Thread(target=work, args=(n,)) for n in ("alpha1", "alpha2", "alpha3", "bad")]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(10)
+    assert len(cache._entries) == 3  # the failing call is skipped, others unaffected
+    assert cache.skipped == 1

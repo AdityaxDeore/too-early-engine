@@ -88,7 +88,12 @@ class ProviderEmbedder:
         self.fallback_calls = 0
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:
-        self.last_used_fallback = False
+        vectors, used_fallback = self.embed_checked(texts)
+        self.last_used_fallback = used_fallback
+        return vectors
+
+    def embed_checked(self, texts: Sequence[str]) -> tuple[list[list[float]], bool]:
+        """Embed and report whether this very call fell back; no shared state, safe to run concurrently."""
         try:
             resp = self._client.post(self._url, json={"model": self._model, "input": list(texts)}, headers=self._headers)
             resp.raise_for_status()
@@ -96,11 +101,10 @@ class ProviderEmbedder:
             vectors = [list(map(float, r["embedding"])) for r in rows]
             if len(vectors) != len(texts):
                 raise ValueError("embedding count mismatch")
-            return vectors
+            return vectors, False
         except (httpx.HTTPError, KeyError, ValueError, TypeError):
-            self.last_used_fallback = True
             self.fallback_calls += 1
-            return self._fallback.embed(texts)
+            return self._fallback.embed(texts), True
 
 
 def make_embedder(settings: Settings) -> Embedder:
