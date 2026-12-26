@@ -7,6 +7,7 @@ import type { BlockerStatus } from "@/lib/types";
 
 export interface SceneHandle {
   setSelected(index: number | null): void;
+  setHovered(index: number | null): void;
   setActive(active: boolean): void;
   dispose(): void;
 }
@@ -183,6 +184,14 @@ export function createScene(canvas: HTMLCanvasElement, layout: TimelineLayout, o
   const halo = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.47, 40), new THREE.MeshBasicMaterial({ color: palette.focus, side: THREE.DoubleSide }));
   halo.visible = false;
   world.add(halo);
+  // A thinner, fainter ring follows hover or keyboard focus so it reads apart from the selection.
+  const hoverRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.4, 0.43, 40),
+    new THREE.MeshBasicMaterial({ color: palette.ink, side: THREE.DoubleSide, transparent: true, opacity: 0.55 }),
+  );
+  hoverRing.visible = false;
+  world.add(hoverRing);
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Camera rig: light orbit, clamped, with inertia.
   let yaw = -0.12;
@@ -240,7 +249,7 @@ export function createScene(canvas: HTMLCanvasElement, layout: TimelineLayout, o
       m.mesh.position.y = THREE.MathUtils.lerp(-RISE - 0.4, m.y, rise);
       m.block?.position.setY(m.mesh.position.y);
       const goal = i === selected ? 1.5 : i === hovered ? 1.25 : 1;
-      m.scale += (goal - m.scale) * 0.2;
+      m.scale = calm ? goal : m.scale + (goal - m.scale) * 0.2;
       if (Math.abs(goal - m.scale) > 0.002) busy = true;
       m.mesh.scale.setScalar(m.scale);
     }
@@ -250,6 +259,13 @@ export function createScene(canvas: HTMLCanvasElement, layout: TimelineLayout, o
     if (sel) {
       halo.position.copy(sel.mesh.position);
       halo.quaternion.copy(camera.quaternion);
+    }
+
+    const hov = hovered === null || hovered === selected ? undefined : markers[hovered];
+    hoverRing.visible = Boolean(hov);
+    if (hov) {
+      hoverRing.position.copy(hov.mesh.position);
+      hoverRing.quaternion.copy(camera.quaternion);
     }
 
     renderer.render(scene, camera);
@@ -335,6 +351,11 @@ export function createScene(canvas: HTMLCanvasElement, layout: TimelineLayout, o
   return {
     setSelected(index) {
       selected = index;
+      request();
+    },
+    setHovered(index) {
+      if (index === hovered) return;
+      hovered = index;
       request();
     },
     setActive(next) {

@@ -83,7 +83,7 @@ export function Timeline({ attempts, blockers }: { attempts: readonly Attempt[];
 
       <div className={styles.stage} data-view={view}>
         {view === "depth" ? (
-          <TimelineDepth layout={layout} selected={selected} onSelect={setSelected} onHover={setHovered} onFail={() => setView("flat")} />
+          <TimelineDepth layout={layout} selected={selected} hovered={hovered} onSelect={setSelected} onHover={setHovered} onFail={() => setView("flat")} />
         ) : (
           <TimelineFlat layout={layout} selected={selected} hovered={hovered} onSelect={setSelected} />
         )}
@@ -116,6 +116,7 @@ export function Timeline({ attempts, blockers }: { attempts: readonly Attempt[];
                 type="button"
                 className={styles.item}
                 aria-pressed={i === selected}
+                data-hovered={i === hovered || undefined}
                 onClick={() => setSelected(i)}
                 onMouseEnter={() => setHovered(i)}
                 onMouseLeave={() => setHovered(null)}
