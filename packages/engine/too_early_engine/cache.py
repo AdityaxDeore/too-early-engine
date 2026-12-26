@@ -149,6 +149,7 @@ class SemanticCache:
         fallback per call, so provider requests run concurrently with no global lock.
         """
         checked = getattr(self.embedder, "embed_checked", None)
+        vectors: list[list[float]]
         if checked is not None:
             vectors, fell_back = checked([text])
         else:
