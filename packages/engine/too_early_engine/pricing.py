@@ -24,7 +24,8 @@ class Price:
 
 # Each row carries its own date: the day the figure was last checked.
 ANTHROPIC_AS_OF = "2026-11-03"
-OTHERS_AS_OF = "2025-10-01"  # re-verify before relying on live cost figures
+GEMINI_AS_OF = "2026-12-27"  # verified by web search of Dec-2026 listings citing the official page
+OPENAI_AS_OF = "2025-10-01"  # STALE: not re-verified; check _OPENAI before relying on gpt-4o* costs
 TABLE_AS_OF = ANTHROPIC_AS_OF  # local/ceiling rows: date the table was last reviewed
 _ANTHROPIC = "https://www.anthropic.com/pricing"
 _OPENAI = "https://openai.com/api/pricing/"
@@ -34,10 +35,13 @@ DEFAULT_PRICES: dict[str, Price] = {
     # claude-haiku-5-5 rate applies to prompts up to 100K tokens (router prompts are far smaller).
     "claude-haiku-5-5": Price(0.10, 0.50, ANTHROPIC_AS_OF, _ANTHROPIC),
     "claude-sonnet-5-5": Price(2.00, 10.00, ANTHROPIC_AS_OF, _ANTHROPIC),
-    "gpt-4o-mini": Price(0.15, 0.60, OTHERS_AS_OF, _OPENAI),
-    "gpt-4o": Price(2.50, 10.00, OTHERS_AS_OF, _OPENAI),
-    "gemini-2.5-flash": Price(0.30, 2.50, OTHERS_AS_OF, _GEMINI),
-    "gemini-2.5-pro": Price(1.25, 10.00, OTHERS_AS_OF, _GEMINI),
+    # STALE rows (OPENAI_AS_OF): not re-verified in the latest pass.
+    "gpt-4o-mini": Price(0.15, 0.60, OPENAI_AS_OF, _OPENAI),
+    "gpt-4o": Price(2.50, 10.00, OPENAI_AS_OF, _OPENAI),
+    "gemini-2.5-flash": Price(0.30, 2.50, GEMINI_AS_OF, _GEMINI),
+    # gemini-2.5-pro rate applies to prompts up to 200K tokens (router prompts are far smaller);
+    # longer prompts bill higher, so reroute or override via PRICE_TABLE_JSON for those.
+    "gemini-2.5-pro": Price(1.25, 10.00, GEMINI_AS_OF, _GEMINI),
     "demo-extractive": Price(0.0, 0.0, TABLE_AS_OF, "local deterministic extractor"),
 }
 CEILING = Price(15.00, 75.00, TABLE_AS_OF, "conservative ceiling for unpriced models")
