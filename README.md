@@ -43,6 +43,17 @@ docker compose --profile web up   # also serves apps/web on :3000
 Once any provider key is set the API runs live and requires an API key; see
 `services/api/README.md`.
 
+## Database migrations
+The demo creates tables itself (`Store.init()` runs `create_all`), so no
+migration step is needed offline. For a managed database, use Alembic
+(lives in `packages/engine/migrations`, URL from `DATABASE_URL`):
+```bash
+cd packages/engine
+DATABASE_URL=postgresql://... ../../.venv/bin/alembic upgrade head
+../../.venv/bin/alembic revision --autogenerate -m "describe change"   # after editing store.py models
+```
+`tests/test_migrations.py` fails if the migrations drift from the models.
+
 ## Architecture
 One engine, three front doors: the Next.js web app (`apps/web`), the MCP
 server (`plugins/mcp-server`) and the public API (`services/api`, FastAPI).
