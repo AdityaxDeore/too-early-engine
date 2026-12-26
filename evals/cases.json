@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "label_rule": "Judged from the cutoff year using later history. now = a comparable product launched within 2 years after the cutoff and succeeded. almost = the first success launched 3-5 years after the cutoff. too_early = every notable attempt launched within 5 years after the cutoff failed or was discontinued, and any success came more than 5 years later (or has not come yet). already_exists = a comparable product had already succeeded before the cutoff.",
   "contamination_rule": "recognition_contamination is an annotator judgement: true when a model is likely to recognise the eventual famous product or outcome from the idea text alone, so a correct answer may be recall rather than reasoning. Report accuracy separately on the false subset.",
   "cases": [
@@ -64,6 +64,11 @@
     {"id": "videocall-2002", "idea": "Free voice and video calls between computers over the internet", "cutoff_year": 2002, "expected_label": "now", "recognition_contamination": true,
      "evidence": [{"name": "Skype", "year": 2003, "outcome": "succeeded", "source_url": "https://en.wikipedia.org/wiki/Skype"}]},
     {"id": "aipin-2023", "idea": "A screenless wearable AI device clipped to your clothing", "cutoff_year": 2023, "expected_label": "too_early", "recognition_contamination": true,
-     "evidence": [{"name": "Humane Ai Pin", "year": 2024, "outcome": "discontinued", "source_url": "https://en.wikipedia.org/wiki/Humane_Ai_Pin"}]}
+     "evidence": [{"name": "Humane Ai Pin", "year": 2024, "outcome": "discontinued", "source_url": "https://en.wikipedia.org/wiki/Humane_Ai_Pin"}]},
+    {"id": "satradio-1997", "idea": "A subscription radio service broadcast from satellites straight to car radios", "cutoff_year": 1997, "expected_label": "almost", "recognition_contamination": false, "evidence": [{"name": "XM Satellite Radio", "year": 2001, "outcome": "succeeded", "source_url": "https://en.wikipedia.org/wiki/Sirius_XM"}]},
+    {"id": "satradio-2000", "idea": "A subscription radio service broadcast from satellites straight to car radios", "cutoff_year": 2000, "expected_label": "now", "recognition_contamination": false, "evidence": [{"name": "XM Satellite Radio", "year": 2001, "outcome": "succeeded", "source_url": "https://en.wikipedia.org/wiki/Sirius_XM"}]},
+    {"id": "payments-1993", "idea": "Electronic cash that lets people pay for things online without a credit card", "cutoff_year": 1993, "expected_label": "too_early", "recognition_contamination": false, "evidence": [{"name": "DigiCash", "year": 1994, "outcome": "failed", "source_url": "https://en.wikipedia.org/wiki/DigiCash"}, {"name": "PayPal", "year": 1999, "outcome": "succeeded", "source_url": "https://en.wikipedia.org/wiki/PayPal"}]},
+    {"id": "payments-1996", "idea": "A web service that moves money between people's accounts over the internet without cards or cheques", "cutoff_year": 1996, "expected_label": "almost", "recognition_contamination": false, "evidence": [{"name": "PayPal", "year": 1999, "outcome": "succeeded", "source_url": "https://en.wikipedia.org/wiki/PayPal"}]},
+    {"id": "tv3d-2009", "idea": "A home television that shows three-dimensional pictures to viewers wearing glasses", "cutoff_year": 2009, "expected_label": "too_early", "recognition_contamination": false, "evidence": [{"name": "Consumer 3D television", "year": 2010, "outcome": "discontinued", "source_url": "https://en.wikipedia.org/wiki/3D_television"}]}
   ]
 }

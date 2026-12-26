@@ -4,7 +4,7 @@
 **Question:** given only what was knowable at a cutoff year, does the engine
 label an idea correctly (`now` / `almost` / `too_early` / …)?
 
-`cases.json` has 31 cases, mostly in pairs: the same idea at an early cutoff
+`cases.json` (version 2) has 36 cases, mostly in pairs: the same idea at an early cutoff
 (e.g. e-reader, 1998 → `too_early`) and a late one (2006 → `now`). Each case
 lists its later-history evidence with source URLs. That evidence has to match
 the seed corpus, and a test enforces it.
@@ -19,7 +19,12 @@ Label rule (applied mechanically, stored in `cases.json`):
 Kindle. If an idea text clearly points to a famous outcome, a right answer may
 be recall rather than reasoning. Each case carries an annotator flag
 `recognition_contamination`, and reports show accuracy on the `false` subset
-(`n_low_contamination`) separately. That subset is small (9 cases).
+(`n_low_contamination`) separately. That subset has 14 cases (9 in version 1, plus 5 added in version 2).
+Version 2 added satellite radio (XM, launched 2001-09-25), online cash
+(DigiCash 1994 trial, bankrupt 1998 → PayPal 1999) and 3D TV (sets sold from
+2010, last major makers stopped in 2017). Each outcome was read from the
+cited Wikipedia page, and a test checks every `expected_label` against the
+label rule. Version-1 numbers are not comparable with version 2.
 Contamination-free claims need fresh cases whose outcome resolves after the
 model's training cutoff.
 

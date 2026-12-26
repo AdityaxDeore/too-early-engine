@@ -29,6 +29,29 @@ def test_cases_load_and_cover_both_labels() -> None:
     assert any(not c.recognition_contamination for c in cases)
 
 
+def _rule_label(case) -> str:
+    """Label rule from cases.json applied mechanically to a case's evidence years."""
+    wins = sorted(ev["year"] - case.cutoff_year for ev in case.evidence if ev["outcome"] == "succeeded")
+    first = wins[0] if wins else None
+    if first is not None and first <= 2:
+        return "now"
+    if first is not None and first <= 5:
+        return "almost"
+    return "too_early"
+
+
+def test_expected_labels_follow_the_label_rule() -> None:
+    wrong = {c.id: (c.expected_label, _rule_label(c)) for c in load_cases() if c.expected_label != _rule_label(c)}
+    assert wrong == {}
+
+
+def test_low_contamination_subset_is_large_enough_to_report() -> None:
+    low = [c for c in load_cases() if not c.recognition_contamination]
+    assert len(low) >= 14
+    assert {"now", "almost", "too_early"} <= {c.expected_label for c in low}
+    assert all(ev["source_url"].startswith("https://") for c in low for ev in c.evidence)
+
+
 def test_case_evidence_names_exist_in_seed_with_matching_facts() -> None:
     seed = {a["name"]: a for a in load_attempts()}
     for case in load_cases():

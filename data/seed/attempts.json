@@ -811,5 +811,8 @@
     "blockers": [],
     "source_url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/",
     "source_title": "Meta Newsroom — Meta Ray-Ban Display"
-  }
+  },
+  {"name": "XM Satellite Radio", "year": 2001, "type": "startup", "outcome": "succeeded", "summary": "Subscription radio sent from satellites to cars and homes; the service launched on September 25, 2001. XM and rival Sirius merged in 2008; the combined Sirius XM reported about 34 million subscribers in 2022.", "idea_tags": ["satellite radio", "subscription radio", "automotive", "satellite communications"], "blockers": [], "source_url": "https://en.wikipedia.org/wiki/Sirius_XM", "source_title": "Sirius XM - Wikipedia"},
+  {"name": "DigiCash", "year": 1994, "type": "startup", "outcome": "failed", "summary": "Founded by David Chaum in 1989, it ran a public trial of anonymous electronic cash (eCash) in 1994. Several banks licensed the technology but none launched it widely for consumers, and the company declared bankruptcy in 1998.", "idea_tags": ["digital cash", "online payments", "electronic money", "cryptography"], "blockers": [{"kind": "distribution", "detail": "Banks licensed eCash but none launched it widely to consumers.", "quote": null}, {"kind": "demand", "detail": "Few people and merchants joined: about 5,000 users and 300 merchants by 1998.", "quote": null}], "source_url": "https://en.wikipedia.org/wiki/DigiCash", "source_title": "DigiCash - Wikipedia"},
+  {"name": "PayPal", "year": 1999, "type": "startup", "outcome": "succeeded", "summary": "Online payments service whose first version launched in 1999 at Confinity. It went public in 2002 and eBay bought it that year for $1.5 billion in stock.", "idea_tags": ["online payments", "digital wallet", "money transfer", "e-commerce"], "blockers": [], "source_url": "https://en.wikipedia.org/wiki/PayPal", "source_title": "PayPal - Wikipedia"}
 ]
