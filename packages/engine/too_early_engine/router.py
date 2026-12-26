@@ -174,7 +174,7 @@ class ModelRouter:
                 meter.add(
                     CallRecord(req.task, cached["provider"], cached["model"], tier, cache_hit=True, saved_usd=cached["strong_cost"])
                 )
-                return RouterResult(value, source, cached["model"])  # type: ignore[arg-type]
+                return RouterResult(value, source, cached["model"])
 
         budget_blocked = False
         for spec_tier, spec in self.chain_for(tier):
