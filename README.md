@@ -36,23 +36,35 @@ Copy `.env.example` to `.env` to see every optional setting.
 ## Docker compose
 PostgreSQL + pgvector, Redis and the API (`:8000`):
 ```bash
-cp .env.example .env   # set POSTGRES_PASSWORD (required); provider keys optional
+cp .env.example .env   # set POSTGRES_PASSWORD (required, letters and digits only); provider keys optional
 docker compose up --build
 docker compose --profile web up   # also serves apps/web on :3000
 ```
+A one-shot `migrate` service runs `alembic upgrade head` before the API starts,
+so the schema (pgvector extension included) comes from migrations. Postgres is
+published on `127.0.0.1:5432` only (`POSTGRES_PORT` to change). Check it:
+```bash
+curl localhost:8000/health   # {"status":"ok","demo":true,"db":"postgres"}
+```
 Once any provider key is set the API runs live and requires an API key; see
-`services/api/README.md`.
+`services/api/README.md`. Compose itself was not run in the environment this
+was written in (no Docker); `tests/test_deploy_files.py` guards the wiring and
+CI validates the file with `docker compose config`.
 
 ## Database migrations
-The demo creates tables itself (`Store.init()` runs `create_all`), so no
-migration step is needed offline. For a managed database, use Alembic
-(lives in `packages/engine/migrations`, URL from `DATABASE_URL`):
+Offline demo: SQLite, and `Store.init()` runs `create_all`, so no migration
+step is needed. Against Postgres use Alembic (`packages/engine/migrations`,
+URL from `DATABASE_URL`). Compose does this for you. From the host, with
+compose's Postgres up:
 ```bash
 cd packages/engine
-DATABASE_URL=postgresql://... ../../.venv/bin/alembic upgrade head
+DATABASE_URL=postgresql://tee:$POSTGRES_PASSWORD@127.0.0.1:5432/too_early ../../.venv/bin/alembic upgrade head
 ../../.venv/bin/alembic revision --autogenerate -m "describe change"   # after editing store.py models
 ```
-`tests/test_migrations.py` fails if the migrations drift from the models.
+Do not start the API on an empty Postgres before migrating: its `create_all`
+would create tables Alembic then refuses to recreate. If that happened, run
+`alembic stamp head` once. `tests/test_migrations.py` fails if the migrations
+drift from the models.
 
 ## Architecture
 One engine, three front doors: the Next.js web app (`apps/web`), the MCP

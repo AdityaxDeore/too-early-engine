@@ -1,5 +1,5 @@
 # Production-like stack: PostgreSQL + pgvector, Redis, API (+ optional web).
-#   cp .env.example .env   # set POSTGRES_PASSWORD; provider keys optional
+#   cp .env.example .env   # set POSTGRES_PASSWORD (letters+digits only: it goes into a URL); provider keys optional
 #   docker compose up --build            # api on :8000
 #   docker compose --profile web up      # also starts apps/web on :3000
 # Demo mode (no provider keys) works here too; zero-dependency local runs need no Docker.
@@ -14,6 +14,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
     volumes:
       - pgdata:/var/lib/postgresql/data
+    ports:
+      # Loopback only, so host-side `alembic` and `psql` can reach it. Never exposed to the network.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U tee -d too_early"]
       interval: 5s
@@ -30,6 +33,22 @@ services:
       timeout: 3s
       retries: 10
     restart: unless-stopped
+
+  # One-shot: applies Alembic migrations (creates the pgvector extension and every table), then exits.
+  migrate:
+    build:
+      context: .
+      dockerfile: infra/api.Dockerfile
+    working_dir: /app/packages/engine
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      DATABASE_URL: postgresql://tee:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/too_early
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
 
   api:
     build:
@@ -53,6 +72,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     read_only: true
     tmpfs:
       - /tmp

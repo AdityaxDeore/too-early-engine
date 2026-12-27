@@ -2,5 +2,7 @@
 !services/api/requirements.txt
 !services/api/app/**
 !packages/engine/too_early_engine/**
+!packages/engine/alembic.ini
+!packages/engine/migrations/**
 !data/seed/*.json
 **/__pycache__
