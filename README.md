@@ -1,5 +1,7 @@
 # Too Early Engine
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/adityaxdeore/too-early-engine)](https://m8ven.ai/mcp/adityaxdeore/too-early-engine?s=readme)
+
 Ideas fail because they arrive before their blockers clear. This engine
 finds who tried your idea before, why it failed (with sources), whether
 that reason still holds today, and the measurable conditions that would
